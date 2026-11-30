@@ -1,36 +1,44 @@
-# emTrace® Coaching — Übergabe & Anleitung
+# emTrace® Coaching — Übergabe
 
-Statische Website ohne Build-Schritt. Einfach den Ordnerinhalt auf einen Webserver laden.
+Statische Website ohne Build-Schritt. Den Ordnerinhalt unverändert auf einen Webserver oder auf GitHub Pages legen.
 
-Die Seiten sind im Editorial-Stil aufgebaut: große klare Headlines, nummerierte Kapitel (01/02/03), Frameworks, ehrliche Einordnungen „Für wen / für wen nicht“, strukturierte Fallbeispiele (Start → Gemacht → Verändert) und namensbasierte Testimonial-Karten. Persönliche Daten und Calendly-Link sind bereits real eingetragen.
+Die Seite ist bewusst ruhig und reduziert: keine Logo-Ikone, keine Gold-Unterstreichungen, keine doppelten Inhalte auf der Startseite. In der Kopfzeile steht nur der Name `Ekkehard Plinski`. Alle Seiten sind mit Red Hat Display (400 / 500 / 700) und der fest vorgegebenen Palette umgesetzt und vollständig für Mobilgeräte ausgelegt.
 
+## Dateien
+
+```text
+index.html
+methode.html
+ueber-mich.html
+erfahrungen.html
+kontakt.html
+termin.html
+impressum.html
+datenschutz.html
+nutzungsbedingungen.html
+404.html
+robots.txt
+assets/style.css
+assets/site.js
 ```
-index.html · methode.html · ueber-mich.html · erfahrungen.html
-kontakt.html · termin.html · impressum.html · datenschutz.html
-nutzungsbedingungen.html · 404.html · robots.txt
-assets/style.css · assets/site.js · assets/favicon.svg
-```
 
----
+Ein Generator wird nicht im Projekt gespeichert. Die HTML-Dateien sind fertig und können direkt bearbeitet werden.
 
-## 1. Wichtig: Alle zentralen Einstellungen stehen in `assets/site.js`
+## Zentrale Einstellungen
 
-Oben in der Datei befindet sich das Objekt `SITE`. **Nur dort ändern** – die Werte erscheinen automatisch auf allen Seiten (Logo, Footer, Kontakt, Widget, Seitentitel).
+Alle persönlichen Werte stehen nur in `assets/site.js` im Objekt `SITE`:
 
 ```js
 var SITE = {
-  name:    "Ekkehard Plinski",
-  email:   "ep@selbstbewusst-coaching.de",
-  phone:   "+49 179 7728930",
-  city:    "Magstadt",
+  name: "Ekkehard Plinski",
+  email: "ep@selbstbewusst-coaching.de",
+  phone: "+49 179 7728930",
+  city: "Magstadt",
   address: "Warmbronner Str. 16, 71106 Magstadt",
-
-  calendly:      "https://calendly.com/oleksiizotov06",
+  calendly: "https://calendly.com/oleksiizotov06",
   calendlyEvent: "https://calendly.com/oleksiizotov06/30min",
-
   reviews: "",
-  video:   "",
-
+  video: "",
   requireConsent: false,
   hideGdprBanner: true
 };
@@ -38,149 +46,118 @@ var SITE = {
 
 | Feld | Bedeutung |
 |---|---|
-| `name` | Name im Logo, Footer, Impressum, Seitentiteln |
-| `email` / `phone` | Kontaktdaten + automatisch gesetzte `mailto:` / `tel:` Links |
+| `name` | Name in Kopfzeile, Footer, Widget und Impressum |
+| `email` / `phone` | Kontaktlinks, automatisch als `mailto:` und `tel:` gesetzt |
 | `city` / `address` | Ort und Anschrift |
-| `calendly` | Profil-Link (alle Termintypen) – als Fallback und für Pop-ups |
-| `calendlyEvent` | **Link zum konkreten Termintyp** – wird für den eingebetteten Kalender bevorzugt |
-| `reviews` | Link zum Google-/Bewertungsprofil. Leer = Button deaktiviert |
-| `video` | z. B. `assets/intro.mp4`. Leer = Platzhalter mit Play-Button |
-| `requireConsent` | `false` = Kalender lädt automatisch. `true` = erst nach Klick auf „Kalender laden“ |
-| `hideGdprBanner` | `true` = Calendly-eigener Banner ausgeblendet (siehe Datenschutz) |
+| `calendly` | Profil-Link als Fallback und für Pop-ups |
+| `calendlyEvent` | Konkreter 30-Minuten-Termin für den eingebetteten Kalender |
+| `reviews` | Link auf ein Bewertungsprofil; leer = Button auf `erfahrungen.html` deaktiviert |
+| `video` | Pfad zum Video; leer = Platzhalter mit Play-Button auf `ueber-mich.html` |
+| `requireConsent` | `false` = Kalender lädt automatisch; `true` = erst nach Klick |
+| `hideGdprBanner` | `true` = Calendly-eigener Banner wird ausgeblendet |
 
----
+Es gibt keine Kommentare in HTML, CSS oder JavaScript. Neue Inhalte bitte im gleichen Stil ergänzen.
 
-## 1a. Verbindliche Design-Tokens
+## Designregeln
 
-Es werden ausschließlich die vorgegebenen Werte verwendet – keine eigenen Zwischentöne:
+Feste Tokens in `assets/style.css`:
 
 ```css
-:root {
-  --rot: #A83A4A;
-  --blau: #3F6E9E;
-  --gruen: #5A8064;
-  --gelb: #E2AE2F;
-  --navy: #1F2E44;
-  --gold: #B8A369;
-  --text: #222222;
-  --slate: #5F6B7C;
-  --grid: #D8DCE2;
-  --cream: #F7F5EF;
-}
+--rot: #A83A4A;
+--blau: #3F6E9E;
+--gruen: #5A8064;
+--gelb: #E2AE2F;
+--navy: #1F2E44;
+--gold: #B8A369;
+--text: #222222;
+--slate: #5F6B7C;
+--grid: #D8DCE2;
+--cream: #F7F5EF;
 ```
 
-Schrift: **Red Hat Display** in Regular (400), Medium (500) und Bold (700), eingebunden über Google Fonts in allen HTML-Köpfen. Die Calendly-Farben in `assets/site.js` sind ebenfalls an diese Palette angepasst (`F7F5EF` / `222222` / `1F2E44`).
+Zusätzlich wird nur `Weiß` als Flächen- und Textfarbe verwendet. Es gibt keine Zwischentöne.
 
-Kontrastregeln:
-- Auf Gelb immer dunkler Text (Navy).
-- Gelb nie als Schriftfarbe auf Weiß.
-- Auf Grün ist weißer Text nur bei großer oder fetter Schrift gut lesbar.
+- Auf Gelb steht immer Navy-Text.
+- Gelb wird nie als Schriftfarbe auf Weiß verwendet.
+- Weiß auf Grün nur bei großer oder fetter Schrift.
+- Keine Unterstreichungen, kein Gold-Underline, kein `text-decoration: underline`.
+- Keine Logo-Ikone und kein Favicon-Link.
 
----
+## Seiten und Inhalte
 
-## 2. Calendly — was jetzt passiert
+`index.html` enthält nur Hauptinformation: kurzen Einstieg, Kernbotschaft, «Kennst du das?» und einen Termin-Button. Methode, Über mich, Erfahrungen und Kontakt werden dort nicht wiederholt.
 
-Gefundener Termintyp im Konto **oleksiizotov06**:
+| Seite | Was noch ersetzt werden muss |
+|---|---|
+| `index.html` | Kernbotschaft in `Hauptinformation`; Foto `portrait.jpg` |
+| `methode.html` | Ablauf, Haltung, FAQ-Antworten, Honorar, Dauer, Format |
+| `ueber-mich.html` | Geschichte, Werdegang, Qualifikationen, Foto `about.jpg`, Video |
+| `erfahrungen.html` | Freigegebene Stimmen und zwei Fallbeispiele; optional `SITE.reviews` |
+| `kontakt.html` | Antwortzeit, Erreichbarkeit, konkrete Hinweise |
+| `termin.html` | Kosten, Format, Absagefrist |
+| `impressum.html` | Alle Angaben in runden Klammern |
+| `datenschutz.html` | Hosting, Rechtsgrundlagen, Google Fonts, Calendly, Datum |
+| `nutzungsbedingungen.html` | Geltungsbereich, Kosten, Fristen, Datum |
 
-- **30 Minute Meeting** → `https://calendly.com/oleksiizotov06/30min`
-- Zeitzone wird von Calendly erkannt (Europe/Berlin), freie Tage werden angezeigt.
+Die Platzhalter in Klammern sind absichtlich gesetzt. Sie stehen dort, wo echte Angaben fehlen und nicht erfunden werden dürfen. Die Formulierungen in den normalen Seiten sind bewusst gesprochen: «Hier schreibe ich …», «An dieser Stelle erzähle ich …».
 
-Es wird **kein API-Token** benötigt. Die Integration läuft über das offizielle Embed-Skript.
+Rechtstexte sind Vorlagen und keine Rechtsberatung. Vor Veröffentlichung einmal von einer qualifizierten Stelle prüfen lassen.
 
-Ablauf:
+## Fotos und Video
 
-1. Alle „Termin vereinbaren“-Buttons führen auf die interne Seite `termin.html`.
-2. Dort wird der Kalender **automatisch geladen**, sobald er in die Nähe des sichtbaren Bereichs kommt (IntersectionObserver) – kein zusätzlicher Klick mehr nötig.
-3. Eingebettet wird `calendlyEvent` (der 30-Minuten-Termin), nicht nur das Profil. Dadurch sieht man sofort freie Zeiten statt einer Liste.
-4. Zusätzlich gibt es auf `kontakt.html` einen Button „Kalender als Pop-up öffnen“ (`data-calendly-popup`).
-5. Falls Calendly blockiert oder nicht erreichbar ist, erscheint automatisch ein Fallback mit Direktlink und E-Mail-Adresse.
+- `assets/portrait.jpg` und `assets/about.jpg` ablegen. Die `<img data-auto>`-Elemente erscheinen automatisch; die weißen Rahmen mit `Foto / Hier Foto einfügen` verschwinden dann.
+- Für das Video `assets/intro.mp4` ablegen und den Pfad in `SITE.video` eintragen. Ohne Eintrag bleibt der Play-Platzhalter sichtbar.
+- Keine Bildrechte vergessen: nur freigegebene Fotos verwenden.
 
-> Die Farbparameter in der URL (`background_color`, `text_color`, `primary_color`) werden je nach Calendly-Tarif übernommen oder ignoriert. Falls die Farben nicht greifen, bleibt der Kalender trotzdem funktionsfähig – er erscheint dann in Calendly-Standardfarben.
+## Calendly
 
-**Bitte in Calendly prüfen:**
+Verwendet wird der Termintyp `30 Minute Meeting`:
 
-- *Availability → Calendar settings*: Google/Outlook-Kalender verbunden, „Check for conflicts“ aktiv.
-- *Check for conflicts* und Zielkalender gesetzt → neue Buchungen landen automatisch im Kalender.
-- Puffer, Vorlaufzeit, maximale Buchungen pro Tag und Zeitzone prüfen.
-- Eine Testbuchung machen: Bestätigungs-Mail, Kalendereintrag, Verschieben/Absagen testen.
+```text
+https://calendly.com/oleksiizotov06/30min
+```
 
----
+- `termin.html` lädt den Kalender automatisch, sobald er in die Nähe des sichtbaren Bereichs kommt.
+- Die Farben werden über die URL an die Website-Palette angepasst: `F7F5EF`, `222222`, `1F2E44`. Je nach Calendly-Tarif können sie ignoriert werden.
+- Auf `kontakt.html` öffnet ein Button den Kalender als Pop-up.
+- Falls Calendly nach 12 Sekunden nicht lädt oder blockiert ist, erscheint ein Fallback mit Direktlink und E-Mail.
+- In Calendly prüfen: verbundener Zielkalender, Konfliktprüfung, Puffer, Vorlauf, Timezone Europe/Berlin und eine Testbuchung.
 
-## 3. Fotos und Video
-
-**Fotos:** Dateien `assets/portrait.jpg` und `assets/about.jpg` ablegen. Die `<img data-auto>`-Elemente sind bereits vorbereitet und **blenden sich automatisch ein**, sobald die Datei existiert. Die dekorativen Platzhalter verschwinden dann.
-
-**Video:** `assets/intro.mp4` ablegen und in `SITE.video` eintragen. Empfehlung: 60–120 Sekunden, ruhiger Raum, gutes Licht, guter Ton. Das Video wird erst nach Klick geladen.
-
----
-
-## 4. Texte, die noch ersetzt werden müssen
-
-Persönliche Daten sind bereits ausgefüllt. Alle verbleibenden eckigen Klammern sind bewusst gesetzte Inhalts-Platzhalter:
-
-- `index.html`: persönliche Kernüberzeugung von emTrace® und kurze Geschichte im „Über mich“-Block.
-- `ueber-mich.html`: Geschichte, Werdegang, Qualifikationen (**nur belegbare Angaben**).
-- `erfahrungen.html`: echte Rückmeldungen + `SITE.reviews` setzen.
-- `methode.html`: Honorar/Format, falls nicht im Kalender ersichtlich.
-- `termin.html`: `[kostenfrei oder Honorar ergänzen]`, `[online per Video / vor Ort …]`.
-- `impressum.html` / `datenschutz.html` / `nutzungsbedingungen.html`: Anbieterangaben, Datum, Hosting, Steuernummer, Aufsichtsbehörde.
-
-**Wichtig:** Coaching ist keine Psychotherapie. Keine Heilversprechen, keine erfundenen Qualifikationen. Bewertungen nur mit Einwilligung veröffentlichen.
-
----
-
-## 5. Datenschutz / Recht (DE)
-
-- Google Fonts (Red Hat Display) wird über `fonts.googleapis.com` / `fonts.gstatic.com` geladen; die Datenschutzerklärung enthält dazu einen eigenen Abschnitt. Kein Analytics, keine Marketing-Cookies.
-- Calendly-Embed lädt erst auf `termin.html` (bzw. nach Klick bei `requireConsent: true`). `datenschutz.html` ist entsprechend formuliert.
-- Bei `requireConsent: true` die Datenschutzerklärung nochmals prüfen (Art. 6 Abs. 1 lit. a DSGVO, § 25 TDDDG).
-- Hoster in DE/EU mit AV-Vertrag (Art. 28 DSGVO) wählen; HTTPS aktivieren.
-- Calendly: AV-Vertrag (DPA) und aktuelle USA-Übermittlung (Data Privacy Framework / SCC) im Account prüfen.
-- Muster-Texte für Impressum/Datenschutz/Nutzungsbedingungen sind **keine Rechtsberatung** – einmal von Anwalt oder eRecht24 / IT-Recht Kanzlei prüfen lassen.
-- Für kostenpflichtige Sitzungen separaten Coaching-Vertrag / AGB verwenden.
-
----
-
-## 6. Vor dem Launch
-
-- [ ] Alle Platzhalter ersetzt
-- [ ] Fotos und Video abgelegt
-- [ ] Testbuchung: Bestätigung + Kalendersynchronisierung + Umbuchung
-- [ ] Alle Buttons und Links getestet (Desktop + Handy)
-- [ ] Mobile Navigation und platzierendes Kontakt-Widget geprüft
-- [ ] HTTPS, Impressum, Datenschutz erreichbar
-- [ ] `robots.txt` und ggf. sitemap.xml ergänzen
-
----
-
-## 7. Публикация
-
-Локальный просмотр:
+## Lokal ansehen
 
 ```bash
 cd /Users/oleksiizotov/Downloads/site
 python3 -m http.server 8123
-# http://localhost:8123
 ```
 
-Репозиторий: `https://github.com/Zont1k/emtrace-coaching`
-GitHub Pages включён из ветки `main`, корень репозитория.
+Danach `http://localhost:8123` öffnen.
 
-Архив для Netlify Drop / загрузки на хостинг: `~/Downloads/emtrace-coaching-site.zip`.
+## Veröffentlichen
 
-**Важно:** в аккаунте GitHub уже настроен кастомный домен `zont1k.cc`, поэтому адрес проекта — `https://zont1k.cc/emtrace-coaching/`. Сейчас домен `zont1k.cc` не резолвится в публичном DNS. У registrator'а нужно добавить:
+Repository: `https://github.com/Zont1k/emtrace-coaching`
+
+GitHub Pages ist aus `main` im Wurzelverzeichnis aktiviert. Ein Archiv für andere Hosts liegt unter `~/Downloads/emtrace-coaching-site.zip`.
+
+Für die custom domain beim Registrar eintragen:
 
 ```text
 CNAME  zont1k.cc  -> zont1k.github.io
 CNAME  www        -> zont1k.github.io
 ```
 
-После этого страница откроется по адресу выше, и там можно включить HTTPS в настройках GitHub Pages.
+Aktuell löst `zont1k.cc` öffentlich nicht auf. Ohne DNS-Eintrag funktioniert nur die lokale Vorschau oder ein anderer Hoster. Nach dem DNS-Eintrag HTTPS in den GitHub-Pages-Einstellungen aktivieren.
 
----
+## Vor dem Launch
+
+- Alle Platzhalter ersetzt
+- Fotos und Video abgelegt
+- Testbuchung mit Bestätigungs-Mail und Kalendersynchronisierung
+- Alle Links und Buttons auf Desktop und Handy geprüft
+- Mobile Navigation und Kontakt-Widget geprüft
+- Impressum und Datenschutz erreichbar
+- HTTPS aktiv
+- Rechtstexte geprüft
 
 ## Кратко по-русски
 
-Главное улучшение: подключена **прямая ссылка на событие Calendly** `.../30min` вместо профильной ссылки, поэтому виджит сразу показывает свободные слоты, а не список событий. Календарь загружается автоматически при переходе на страницу `termin.html` (раньше требовался дополнительный клик «Kalender laden»). Если Calendly недоступен — показывается запасной вариант со ссылкой и почтой.
-
-Все персональные данные (имя, почта, телефон, адрес, ссылки) уже заполнены и задаются **в одном месте** — в файле `assets/site.js` в объекте `SITE`. Дизайн переделан под референсы: сильный редакционный стиль, пронумерованные главы, frameworks, честные секции «für wen / für wen nicht», кейсы и именные отзывы. Цвета и шрифт заменены на точные значения Ekki: Red Hat Display (400/500/700) и заданная палитра, включая Calendly и favicon. Фотографии `portrait.jpg` и `about.jpg` просто кладутся в папку `assets/` и появляются сами. Осталось заменить тексты в квадратных скобках и проверить юридические страницы.
+Главная страница теперь только про главную информацию и не повторяет разделы про метод, биографию, опыт и контакты. Логотип-иконка, золотые подчёркивания и любые подчёркивания убраны. В шапке только имя. Фото — белые рамки с надписью `Foto / Hier Foto einfügen`; файлы просто кладутся в `assets/`. Тексты-заглушки написаны в разговорном стиле. В юридических страницах все недостающие значения прямо обозначены в скобках. Calendly встроен на `termin.html` и автоматически подгружается; все личные данные задаются в одном месте — `assets/site.js`.

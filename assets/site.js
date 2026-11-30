@@ -1,55 +1,27 @@
-/* =========================================================
-   Coaching Website ·.site.js
-   ---------------------------------------------------------
-   ALLE wichtigen Einstellungen stehen hier in SITE.
-   Nach dem Ändern einfach speichern – weitere Anpassungen
-   an den Seiten sind nicht nötig.
-   ========================================================= */
-
 var SITE = {
-  /* Persönliche Daten – erscheinen auf allen Seiten */
-  name:    "Ekkehard Plinski",
-  email:   "ep@selbstbewusst-coaching.de",
-  phone:   "+49 179 7728930",
-  city:    "Magstadt",
+  name: "Ekkehard Plinski",
+  email: "ep@selbstbewusst-coaching.de",
+  phone: "+49 179 7728930",
+  city: "Magstadt",
   address: "Warmbronner Str. 16, 71106 Magstadt",
-
-  /* Calendly
-     calendly      = Profil-Link (zeigt alle Termintypen)
-     calendlyEvent = Link zu EINEM Termintyp, z. B.
-                     https://calendly.com/oleksiizotov06/30min
-                     Wenn ausgefüllt, wird dieser bevorzugt verwendet. */
-  calendly:      "https://calendly.com/oleksiizotov06",
+  calendly: "https://calendly.com/oleksiizotov06",
   calendlyEvent: "https://calendly.com/oleksiizotov06/30min",
-
-  /* Optional */
-  reviews: "",              // Link zu Google-/Bewertungsprofil
-  video:   "",              // z. B. "assets/intro.mp4" – leer = Platzhalter
-
-  /* Datenschutz
-     requireConsent = false: Kalender lädt automatisch, wenn die
-                             Buchungsseite sichtbar wird.
-     requireConsent = true : Kalender lädt erst nach Klick auf
-                             „Kalender laden“ (empfohlen bei
-                             strenger DSGVO-Auslegung). */
+  reviews: "",
+  video: "",
   requireConsent: false,
   hideGdprBanner: true
 };
 
-/* =========================================================
-   Ab hier nichts mehr ändern nötig
-   ========================================================= */
 (function () {
   "use strict";
 
   var doc = document;
   var $ = function (id) { return doc.getElementById(id); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || doc).querySelectorAll(sel)); };
+  var q = function (sel, root) { return (root || doc).querySelector(sel); };
 
-  /* --- no-js Flag entfernen (Scroll-Animationen aktivieren) --- */
   doc.documentElement.classList.remove("no-js");
 
-  /* --- Text-/Link-Platzhalter zentral befüllen --- */
   function applyBindings() {
     $$("[data-bind]").forEach(function (el) {
       var key = el.getAttribute("data-bind");
@@ -70,28 +42,24 @@ var SITE = {
         el.textContent = val;
       }
     });
-
-    /* Titel und Meta-Title ebenfalls befüllen */
-    var title = doc.title
-      .replace("[Vorname Nachname]", SITE.name)
-      .replace("[Ort]", SITE.city);
+    var title = doc.title.replace("[Vorname Nachname]", SITE.name).replace("[Ort]", SITE.city);
     doc.title = title;
-    var og = doc.querySelector('meta[property="og:title"]');
+    var og = q('meta[property="og:title"]');
     if (og) og.setAttribute("content", title);
   }
 
-  /* --- Jahr im Footer --- */
   var yr = $("yr");
   if (yr) yr.textContent = new Date().getFullYear();
 
-  /* --- Header: Schatten beim Scrollen --- */
   var hd = $("hd");
-  function onScroll() { if (hd) hd.classList.toggle("scrolled", window.scrollY > 12); }
+  function onScroll() {
+    if (hd) hd.classList.toggle("scrolled", window.scrollY > 12);
+  }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* --- Mobile Navigation --- */
-  var mb = $("mb"), nav = $("nav");
+  var mb = $("mb");
+  var nav = $("nav");
   if (mb && nav) {
     function setNav(open) {
       nav.classList.toggle("open", open);
@@ -104,8 +72,9 @@ var SITE = {
     window.addEventListener("resize", function () { if (window.innerWidth > 900) setNav(false); });
   }
 
-  /* --- Floating Contact Widget --- */
-  var fw = $("fw"), fb = $("fb"), fc = $("fc");
+  var fw = $("fw");
+  var fb = $("fb");
+  var fc = $("fc");
   if (fw && fb && fc) {
     function setWidget(open) {
       fc.hidden = !open;
@@ -121,93 +90,94 @@ var SITE = {
       fw.addEventListener("mouseleave", function () { setWidget(false); });
     }
     doc.addEventListener("click", function (e) { if (!fw.contains(e.target)) setWidget(false); });
-    doc.addEventListener("keydown", function (e) { if (e.key === "Escape") { setWidget(false); if (fb) fb.focus(); } });
+    doc.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        setWidget(false);
+        if (fb) fb.focus();
+      }
+    });
   }
 
-  /* --- Scroll Reveal --- */
   var reveals = $$(".reveal");
   if (reveals.length) {
     if ("IntersectionObserver" in window) {
       var ro = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) { entry.target.classList.add("in"); ro.unobserve(entry.target); }
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            ro.unobserve(entry.target);
+          }
         });
-      }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+      }, { threshold: 0.08, rootMargin: "0px 0px -32px 0px" });
       reveals.forEach(function (el) { ro.observe(el); });
     } else {
       reveals.forEach(function (el) { el.classList.add("in"); });
     }
   }
 
-  /* --- Fotos automatisch einblenden, sobald datei vorhanden --- */
   $$("img[data-auto]").forEach(function (img) {
+    var frame = img.closest(".photo-frame") || img.closest(".video-frame");
     function show() {
       img.hidden = false;
-      var art = img.closest(".portrait-art");
-      if (art) art.classList.add("has-photo");
+      if (frame) frame.classList.add("has-photo");
     }
     if (img.complete && img.naturalWidth > 0) show();
     img.addEventListener("load", show);
   });
 
-  /* --- Video --- */
-  $$(".play").forEach(function (btn) {
+  $$(".video-frame").forEach(function (frame) {
+    var btn = q(".play", frame);
+    if (!btn) return;
     btn.addEventListener("click", function () {
-      var frame = btn.closest(".video") || btn.parentElement;
       if (!SITE.video) {
-        frame.innerHTML = '<p>Das Video folgt in Kürze.</p>';
+        frame.innerHTML = '<p class="video-label">Video hier einfügen</p>';
         return;
       }
       frame.innerHTML = '<video controls autoplay playsinline preload="metadata" src="' + SITE.video + '"></video>';
     });
   });
 
-  /* =========================================================
-     CALENDLY
-     ========================================================= */
   var calLoaded = false;
   var calLoading = null;
 
   function calUrl() {
     var base = SITE.calendlyEvent || SITE.calendly || "";
     base = base.replace(/[?&].*$/, "");
-    var q = [];
-    if (SITE.hideGdprBanner) q.push("hide_gdpr_banner=1");
-    q.push("background_color=F7F5EF", "text_color=222222", "primary_color=1F2E44");
-    return base + (base.indexOf("?") >= 0 ? "&" : "?") + q.join("&");
+    var qp = [];
+    if (SITE.hideGdprBanner) qp.push("hide_gdpr_banner=1");
+    qp.push("background_color=F7F5EF", "text_color=222222", "primary_color=1F2E44");
+    return base + (base.indexOf("?") >= 0 ? "&" : "?") + qp.join("&");
   }
 
   function loadCalendly() {
     if (calLoaded && window.Calendly) return Promise.resolve();
     if (calLoading) return calLoading;
-
     var css = doc.createElement("link");
     css.rel = "stylesheet";
     css.href = "https://assets.calendly.com/assets/external/widget.css";
     doc.head.appendChild(css);
-
     calLoading = new Promise(function (resolve, reject) {
       var s = doc.createElement("script");
       s.src = "https://assets.calendly.com/assets/external/widget.js";
       s.async = true;
       s.onload = function () { calLoaded = true; resolve(); };
-      s.onerror = function () { calLoading = null; reject(new Error("Calendly script failed")); };
+      s.onerror = function () { calLoading = null; reject(new Error("Calendly unavailable")); };
       doc.body.appendChild(s);
     });
     return calLoading;
   }
 
-  function fallback(box, msg) {
+  function fallback(box) {
+    var url = SITE.calendlyEvent || SITE.calendly || "termin.html";
     box.innerHTML =
       '<div class="cal-fallback">' +
-      '<h3>Kalender momentan nicht verfügbar</h3>' +
-      '<p>' + (msg || 'Der Kalender konnte nicht geladen werden. Bitte versuche es erneut oder kontaktiere mich direkt.') + '</p>' +
-      '<a class="btn" href="' + (SITE.calendly || "termin.html") + '" target="_blank" rel="noopener">Direkt zu Calendly <span class="arr" aria-hidden="true">↗</span></a>' +
+      '<h3>Kalender gerade nicht verfügbar</h3>' +
+      '<p>Schreib mir kurz oder buche direkt über Calendly.</p>' +
+      '<a class="btn" href="' + url + '" target="_blank" rel="noopener">Direkt zu Calendly</a>' +
       '<a class="btn ghost" href="mailto:' + SITE.email + '">E-Mail schreiben</a>' +
       '</div>';
   }
 
-  /* Inline-Kalender auf termin.html */
   var cal = $("cal");
   if (cal) {
     function initInline() {
@@ -231,9 +201,9 @@ var SITE = {
       cal.innerHTML =
         '<div class="cal-fallback">' +
         '<h3>Freie Termine ansehen</h3>' +
-        '<p>Für die Anzeige des Kalenders wird Calendly (USA) geladen. Dabei werden Daten an Calendly übermittelt.</p>' +
+        '<p>Für den Kalender wird Calendly geladen. Dabei werden Daten an Calendly übermittelt.</p>' +
         '<button class="btn" type="button" id="cal-consent">Kalender laden</button>' +
-        '<p class="small">Details in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>' +
+        '<p class="small"><a href="datenschutz.html">Datenschutz</a></p>' +
         '</div>';
       var consent = $("cal-consent");
       if (consent) consent.addEventListener("click", initInline);
@@ -250,13 +220,14 @@ var SITE = {
     }
   }
 
-  /* Popup-Buttons überall (data-calendly-popup) */
   $$("[data-calendly-popup]").forEach(function (el) {
     el.addEventListener("click", function (e) {
       if (el.tagName === "A") e.preventDefault();
       loadCalendly().then(function () {
         window.Calendly.initPopupWidget({ url: calUrl() });
-      }).catch(function () { window.location.href = SITE.calendly; });
+      }).catch(function () {
+        window.location.href = SITE.calendlyEvent || SITE.calendly;
+      });
     });
   });
 
