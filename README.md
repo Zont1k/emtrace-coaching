@@ -153,6 +153,32 @@ Persönliche Daten sind bereits ausgefüllt. Alle verbleibenden eckigen Klammern
 
 ---
 
+## 7. Публикация
+
+Локальный просмотр:
+
+```bash
+cd /Users/oleksiizotov/Downloads/site
+python3 -m http.server 8123
+# http://localhost:8123
+```
+
+Репозиторий: `https://github.com/Zont1k/emtrace-coaching`
+GitHub Pages включён из ветки `main`, корень репозитория.
+
+Архив для Netlify Drop / загрузки на хостинг: `~/Downloads/emtrace-coaching-site.zip`.
+
+**Важно:** в аккаунте GitHub уже настроен кастомный домен `zont1k.cc`, поэтому адрес проекта — `https://zont1k.cc/emtrace-coaching/`. Сейчас домен `zont1k.cc` не резолвится в публичном DNS. У registrator'а нужно добавить:
+
+```text
+CNAME  zont1k.cc  -> zont1k.github.io
+CNAME  www        -> zont1k.github.io
+```
+
+После этого страница откроется по адресу выше, и там можно включить HTTPS в настройках GitHub Pages.
+
+---
+
 ## Кратко по-русски
 
 Главное улучшение: подключена **прямая ссылка на событие Calendly** `.../30min` вместо профильной ссылки, поэтому виджит сразу показывает свободные слоты, а не список событий. Календарь загружается автоматически при переходе на страницу `termin.html` (раньше требовался дополнительный клик «Kalender laden»). Если Calendly недоступен — показывается запасной вариант со ссылкой и почтой.
