@@ -83,13 +83,19 @@ Zusätzlich wird nur `Weiß` als Flächen- und Textfarbe verwendet. Es gibt kein
 - Keine Unterstreichungen, kein Gold-Underline, kein `text-decoration: underline`.
 - Keine Logo-Ikone und kein Favicon-Link.
 
+## Brandbook
+
+Eine druckbare Übersicht mit allen Farben, Schriftschnitten und Kontrastregeln liegt unter `~/Downloads/emTrace-Brandbook.pdf`.
+
 ## Seiten und Inhalte
 
-`index.html` enthält nur Hauptinformation: kurzen Einstieg, Kernbotschaft, «Kennst du das?» und einen Termin-Button. Methode, Über mich, Erfahrungen und Kontakt werden dort nicht wiederholt.
+`index.html` bleibt die Hauptseite und wiederholt keine Unterseiten. Sie ist jetzt klar in kurze, eigenständige Blöcke gegliedert: Einstieg, «Kennst du das?», «Drei Zustände. Ein Muster.», Selbstcheck, «Worum es geht», «Heute und danach», «Für wen das ist – und für wen nicht» und ein Termin-Button.
+
+Der Selbstcheck ist bewusst einfach: drei Buttons, keine Anmeldung, keine Speicherung. Nach einem Klick erscheint ein Platzhalter mit Ekis Vermutung. Die Antworttexte kommen später in `index.html` und der Button-Text bei Bedarf ebenfalls dort.
 
 | Seite | Was noch ersetzt werden muss |
 |---|---|
-| `index.html` | Kernbotschaft in `Hauptinformation`; Foto `portrait.jpg` |
+| `index.html` | Antworten des Selbstcheck, echte Sätze in den Diagnose-Karten, Foto `portrait.jpg` |
 | `methode.html` | Ablauf, Haltung, FAQ-Antworten, Honorar, Dauer, Format |
 | `ueber-mich.html` | Geschichte, Werdegang, Qualifikationen, Foto `about.jpg`, Video |
 | `erfahrungen.html` | Freigegebene Stimmen und zwei Fallbeispiele; optional `SITE.reviews` |

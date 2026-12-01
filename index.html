@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -28,8 +28,8 @@
 <div class="w two">
 <div class="reveal">
 <span class="label">emTrace® Coaching · Magstadt</span>
-<h1>Wenn außen alles läuft, darf innen wieder Ruhe einkehren.</h1>
-<p class="lead">Ich begleite Menschen, die viel Verantwortung tragen und sich dabei selbst aus dem Blick verlieren. Klar, ruhig und auf Augenhöhe – mit Du.</p>
+<h1>Für Menschen, die alles hinkriegen. Außer sich selbst.</h1>
+<p class="lead">Du funktionierst. Du entscheidest. Du hältst viel zusammen. Und trotzdem ist da dieses eine Feld, in dem seit Jahren nichts vorangeht: du selbst.</p>
 <div class="hero-actions"><a class="btn" href="termin.html">Erstgespräch vereinbaren <span class="arr" aria-hidden="true">→</span></a></div>
 <ul class="trustline"><li>Persönlich und vertraulich</li><li>Klar statt kompliziert</li><li>In Magstadt und online</li></ul>
 </div>
@@ -44,20 +44,66 @@
 </div>
 </section>
 <section class="sec tint">
-<div class="w narrow">
-<span class="label">Hauptinformation</span>
-<h2 class="reveal">Worum es mir geht.</h2>
-<p class="lead reveal d1">Hier schreibe ich in zwei, drei Sätzen, was mich an dieser Arbeit trägt und was du bei mir bekommst. Ganz ohne Fachchinesisch – so, wie ich es dir auch im Gespräch sagen würde.</p>
-<div class="note reveal d2"><strong>Platzhalter:</strong> Hier schreibe ich, was emTrace® für dich bedeutet, wem ich helfe und woran du merkst, dass es Zeit ist, dich wieder ernst zu nehmen.</div>
+<div class="w">
+<span class="label">Kennst du das?</span>
+<h2 class="reveal">Der Kopf läuft weiter, obwohl längst alles erledigt ist.</h2>
+<p class="lead reveal d1">Hier schreibe ich ein paar Sätze, bei denen du vielleicht innerlich nickst. Nicht als Diagnose. Als Einladung, kurz stehen zu bleiben.</p>
+<div class="grid g2">
+<div class="card reveal"><h3>Du bist beschäftigt – und kommst nicht an.</h3><p>Der Tag ist voll. Am Ende weißt du nicht, wie es dir eigentlich geht.</p></div>
+<div class="card reveal d1"><h3>Du hast schon viel probiert.</h3><p>Hier schreibe ich, was du alles versucht hast – und warum es trotzdem immer wieder an derselben Stelle steht.</p></div>
+<div class="card reveal d2"><h3>Du weißt, was du nicht mehr willst.</h3><p>Aber der nächste Schritt ist noch nicht klar. An dieser Stelle benenne ich den Unterschied.</p></div>
+<div class="card reveal d3"><h3>Du funktionierst – und fehlst dir.</h3><p>Von außen läuft es. Innen ist es still geworden oder laut, je nachdem, wie du es nennst.</p></div>
+</div>
 </div>
 </section>
 <section class="sec tint-2">
 <div class="w">
-<div class="section-head"><span class="label">Kennst du das?</span><h2 class="reveal">Der Kopf läuft weiter, obwohl längst alles erledigt ist.</h2></div>
+<div class="section-head"><span class="label">Diagnose</span><h2 class="reveal">Drei Zustände. Ein Muster.</h2><p class="lead reveal d1">An dieser Stelle benenne ich, was bei dir gerade passieren kann – ohne Druck und ohne Etikett.</p></div>
 <div class="grid g3">
-<div class="card reveal"><h3>Du kommst bei dir selbst nicht an.</h3><p>Viel zu tun, viele Erwartungen – und am Ende des Tages keine Antwort auf die Frage, wie es dir eigentlich geht.</p></div>
-<div class="card reveal d1"><h3>Du weißt, was du nicht mehr willst.</h3><p>Aber der nächste Schritt ist noch unklar. Hier schreibe ich, wie wir gemeinsam wieder Ordnung in die Gedanken bringen.</p></div>
-<div class="card reveal d2"><h3>Du trägst viel Verantwortung.</h3><p>Für andere ist oft alles selbstverständlich. Nur du selbst kommst dabei zu kurz. Genau da setzen wir an.</p></div>
+<div class="card reveal"><h3>Du kommst nicht an.</h3><p>Der Tag ist voll, aber die Frage, wie es dir geht, bleibt unbeantwortet.</p></div>
+<div class="card reveal d1"><h3>Du weißt nicht, wo du anfängst.</h3><p>Du spürst, dass etwas nicht mehr passt. Der nächste Schritt ist noch nicht klar.</p></div>
+<div class="card reveal d2"><h3>Du funktionierst, aber du fehlst dir.</h3><p>Von außen läuft es. Innen ist es still geworden oder laut – je nachdem, wie du es nennst.</p></div>
+</div>
+<div class="note reveal d3"><strong>Der Satz, der oft bleibt:</strong> „Du hast nicht zu wenig gemacht. Du hast an der falschen Stelle gearbeitet.“</div>
+</div>
+</section>
+<section class="sec">
+<div class="w">
+<div class="section-head"><span class="label">Selbstcheck</span><h2 class="reveal">Wo hängt es bei dir?</h2><p class="lead reveal d1">Ein Klick, keine Anmeldung. Es wird nichts gespeichert außer der Auswahl, die du gerade triffst.</p></div>
+<div class="check reveal d1" id="check">
+<button type="button" data-check="1" aria-pressed="false">Ich komme bei mir selbst nicht an.</button>
+<button type="button" data-check="2" aria-pressed="false">Ich weiß, was ich nicht mehr will.</button>
+<button type="button" data-check="3" aria-pressed="false">Ich funktioniere, aber ich fehle mir.</button>
+</div>
+<div class="check-result reveal" id="check-result" hidden><strong>Hier steht dann deine Vermutung.</strong><p>An dieser Stelle schreibe ich, was diese Antwort über dein Muster aussagen kann – kurz und ohne Etikett.</p></div>
+</div>
+</section>
+<section class="sec tint">
+<div class="w">
+<div class="section-head"><span class="label">Worum es geht</span><h2 class="reveal">Nicht noch mehr funktionieren. Wieder bei dir ankommen.</h2><p class="lead reveal d1">Hier schreibe ich, worum es in dieser Arbeit wirklich geht. Nicht um ein neues System, sondern um einen anderen Umgang mit dir selbst.</p></div>
+<div class="grid g3">
+<div class="card reveal"><h3>Du bist nicht das Problem.</h3><p>Das, was dich seit Jahren trägt, darf gleichzeitig das sein, was dich bremst. Hier schreibe ich, wie das zusammenhängt.</p></div>
+<div class="card reveal d1"><h3>Es reicht ein alter Satz.</h3><p>An dieser Stelle erzähle ich, was du dir einmal beigebracht hast – und warum es heute noch wirkt.</p></div>
+<div class="card reveal d2"><h3>Veränderung beginnt klein.</h3><p>Hier schreibe ich, was sich zuerst verändert, wenn du anfängst, dich wieder ernst zu nehmen.</p></div>
+</div>
+</div>
+</section>
+<section class="sec tint-2">
+<div class="w">
+<div class="section-head"><span class="label">Heute und danach</span><h2 class="reveal">Was sich verändern kann.</h2></div>
+<div class="split">
+<div class="reveal"><h3>Heute</h3><ul class="list-clean"><li>Du bist beschäftigt, aber kommst bei dir selbst nicht an.</li><li>Du weißt, was du nicht mehr willst – aber nicht, wie du anders handelst.</li><li>Du trägst viel für andere und fragst dich selbst zuletzt.</li></ul></div>
+<div class="reveal d1"><h3>Danach</h3><ul class="list-clean"><li>Du merkst früher, wenn du wieder in die alte Schiene gerätst.</li><li>Du weißt, was du willst, und kannst es sagen.</li><li>Du nimmst dich selbst wieder ernst – auch wenn viel los ist.</li></ul></div>
+</div>
+<p class="small muted c">Ich verspreche kein Ergebnis. Ich verspreche, dass wir ehrlich hinschauen.</p>
+</div>
+</section>
+<section class="sec">
+<div class="w">
+<div class="section-head"><span class="label">Passend oder nicht</span><h2 class="reveal">Für wen das ist – und für wen nicht.</h2></div>
+<div class="split">
+<div class="reveal"><h3>Für dich, wenn …</h3><ul class="list-clean"><li>du viel Verantwortung trägst und dich dabei selbst verlierst.</li><li>du das Gefühl hast, schon alles probiert zu haben.</li><li>du bereit bist, einen ehrlichen Blick auf dich zu werfen.</li></ul></div>
+<div class="reveal d1"><h3>Nicht für dich, wenn …</h3><ul class="list-clean no"><li>du eine schnelle Technik suchst, die morgen alles verändert.</li><li>du nur bestätigt werden willst, was du schon weißt.</li><li>du medizinische oder psychotherapeutische Hilfe brauchst.</li></ul></div>
 </div>
 </div>
 </section>
@@ -98,6 +144,6 @@
 <span class="fb-dot" aria-hidden="true"></span>
 </button>
 </div>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=2" defer></script>
 </body>
 </html>

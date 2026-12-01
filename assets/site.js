@@ -98,6 +98,23 @@ var SITE = {
     });
   }
 
+  var chk = $("check");
+  var chkResult = $("check-result");
+  if (chk && chkResult) {
+    $$("[data-check]", chk).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        $$("[data-check]", chk).forEach(function (item) {
+          item.classList.remove("on");
+          item.setAttribute("aria-pressed", "false");
+        });
+        btn.classList.add("on");
+        btn.setAttribute("aria-pressed", "true");
+        chkResult.hidden = false;
+        chkResult.classList.add("in");
+      });
+    });
+  }
+
   var reveals = $$(".reveal");
   if (reveals.length) {
     if ("IntersectionObserver" in window) {
