@@ -19,6 +19,7 @@ var SITE = {
   var $ = function (id) { return doc.getElementById(id); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || doc).querySelectorAll(sel)); };
   var q = function (sel, root) { return (root || doc).querySelector(sel); };
+  var bookStep = function () {};
 
   doc.documentElement.classList.remove("no-js");
 
@@ -96,6 +97,20 @@ var SITE = {
         if (fb) fb.focus();
       }
     });
+    var ft = q(".ft");
+    if (ft) {
+      function syncFooter() {
+        var r = ft.getBoundingClientRect();
+        fw.classList.toggle("on-dark", r.top < window.innerHeight - 24 && r.bottom > 0);
+      }
+      window.addEventListener("scroll", syncFooter, { passive: true });
+      window.addEventListener("resize", syncFooter);
+      syncFooter();
+      if ("IntersectionObserver" in window) {
+        var fio = new IntersectionObserver(syncFooter, { rootMargin: "0px 0px -24px 0px" });
+        fio.observe(ft);
+      }
+    }
   }
 
   var chk = $("check");
@@ -154,6 +169,119 @@ var SITE = {
     });
   });
 
+  function initReviews() {
+    var track = $("rev-track");
+    var prev = $("rev-prev");
+    var next = $("rev-next");
+    var dots = $("rev-dots");
+    if (!track || !prev || !next || !dots) return;
+    var slides = $$(".rev-slide", track);
+    if (!slides.length) return;
+    var page = 0;
+    var per = 2;
+    var pages = 1;
+
+    function metrics() {
+      per = window.matchMedia && window.matchMedia("(max-width:900px)").matches ? 1 : 2;
+      pages = Math.max(1, Math.ceil(slides.length / per));
+    }
+    function update() {
+      $$("button", dots).forEach(function (b, i) {
+        b.classList.toggle("on", i === page);
+        b.setAttribute("aria-current", i === page ? "true" : "false");
+      });
+      prev.disabled = page <= 0;
+      next.disabled = page >= pages - 1;
+    }
+    function go(index) {
+      page = Math.max(0, Math.min(pages - 1, index));
+      var target = slides[page * per];
+      if (target) track.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
+      update();
+    }
+    function fromScroll() {
+      var best = 0;
+      var dist = Infinity;
+      for (var i = 0; i < pages; i++) {
+        var el = slides[i * per];
+        if (!el) continue;
+        var d = Math.abs(track.scrollLeft - el.offsetLeft);
+        if (d < dist) { dist = d; best = i; }
+      }
+      return best;
+    }
+    function build() {
+      metrics();
+      dots.innerHTML = "";
+      for (var i = 0; i < pages; i++) {
+        (function (index) {
+          var b = doc.createElement("button");
+          b.type = "button";
+          b.setAttribute("aria-label", "Bewertung " + (index + 1) + " anzeigen");
+          b.addEventListener("click", function () { go(index); });
+          dots.appendChild(b);
+        })(i);
+      }
+      page = 0;
+      track.scrollLeft = 0;
+      update();
+    }
+    prev.addEventListener("click", function () { go(page - 1); });
+    next.addEventListener("click", function () { go(page + 1); });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(page + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(page - 1); }
+    });
+    track.addEventListener("scroll", function () {
+      var p = fromScroll();
+      if (p !== page) { page = p; update(); }
+    }, { passive: true });
+    var lastPer = 0;
+    function onResize() {
+      var m = window.matchMedia && window.matchMedia("(max-width:900px)").matches ? 1 : 2;
+      if (m !== lastPer) { lastPer = m; build(); }
+    }
+    window.addEventListener("resize", onResize);
+    onResize();
+  }
+
+  function initBookSteps() {
+    var steps = $("book-steps");
+    if (!steps) return;
+    var items = $$("li", steps);
+    if (!items.length) return;
+    function setStep(n) {
+      items.forEach(function (li, i) {
+        var num = i + 1;
+        li.classList.toggle("on", num === n);
+        li.classList.toggle("done", num < n);
+      });
+    }
+    bookStep = setStep;
+    var box = $("cal-box") || $("cal");
+    if (box) {
+      box.addEventListener("click", function () {
+        if (box.querySelector("iframe")) setStep(2);
+      });
+      window.addEventListener("blur", function () {
+        window.setTimeout(function () {
+          var a = doc.activeElement;
+          if (a && a.tagName === "IFRAME" && box.contains(a)) setStep(2);
+        }, 0);
+      });
+    }
+    window.addEventListener("message", function (e) {
+      if (e.origin.indexOf("calendly.com") < 0) return;
+      var raw = "";
+      try { raw = typeof e.data === "string" ? e.data : JSON.stringify(e.data || {}); } catch (err) { raw = ""; }
+      if (/event_scheduled|booking_created/.test(raw)) { setStep(3); return; }
+      if (/date|time_selected|event_type_selected/.test(raw)) setStep(2);
+    });
+  }
+
+  initReviews();
+  initBookSteps();
+
   var calLoaded = false;
   var calLoading = null;
 
@@ -199,17 +327,46 @@ var SITE = {
   if (cal) {
     function initInline() {
       var box = $("cal-box") || cal;
-      box.innerHTML = '<div class="cal-loading"><span class="spin" aria-hidden="true"></span><span>Kalender wird geladen …</span></div>';
+      var overlay = doc.createElement("div");
+      overlay.className = "cal-loading";
+      overlay.innerHTML = '<span class="spin" aria-hidden="true"></span><span>Kalender wird geladen …</span>';
+      box.innerHTML = "";
+      box.appendChild(overlay);
       loadCalendly().then(function () {
-        box.innerHTML = "";
+        var done = false;
+        var iframe = null;
+        var mo = null;
+        function ready() {
+          if (done) return;
+          done = true;
+          if (mo) mo.disconnect();
+          if (overlay.parentNode) overlay.remove();
+          var current = $("book-steps");
+          if (current && !current.querySelector("li.on")) bookStep(1);
+        }
+        function watch() {
+          var f = box.querySelector("iframe");
+          if (f && f !== iframe) {
+            iframe = f;
+            iframe.addEventListener("load", ready);
+          }
+        }
         window.Calendly.initInlineWidget({
           url: calUrl(),
           parentElement: box,
           autoLoad: true
         });
+        watch();
+        if ("MutationObserver" in window) {
+          mo = new MutationObserver(watch);
+          mo.observe(box, { childList: true, subtree: true });
+        }
         window.setTimeout(function () {
-          if (!box.querySelector("iframe")) fallback(box);
-        }, 12000);
+          if (!done) {
+            fallback(box);
+            bookStep(0);
+          }
+        }, 15000);
       }).catch(function () { fallback(box); });
     }
 
@@ -240,9 +397,17 @@ var SITE = {
   $$("[data-calendly-popup]").forEach(function (el) {
     el.addEventListener("click", function (e) {
       if (el.tagName === "A") e.preventDefault();
+      if (el.disabled) return;
+      var old = el.textContent;
+      el.disabled = true;
+      el.textContent = "Kalender wird geladen …";
       loadCalendly().then(function () {
         window.Calendly.initPopupWidget({ url: calUrl() });
+        el.disabled = false;
+        el.textContent = old;
       }).catch(function () {
+        el.disabled = false;
+        el.textContent = old;
         window.location.href = SITE.calendlyEvent || SITE.calendly;
       });
     });

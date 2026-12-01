@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -34,13 +34,19 @@
 <section class="sec tint">
 <div class="w">
 <div class="section-head center"><span class="label">Stimmen</span><h2 class="reveal">Mit deinen Worten, nicht mit meinen.</h2><p class="lead reveal d1">An dieser Stelle setze ich echte Rückmeldungen ein. Kurz, ehrlich und mit deinem Okay.</p></div>
-<div class="grid g2">
-<div class="quote reveal"><p>Hier steht ein Satz, den mir jemand nach unserer Arbeit gesagt hat. Genau so, wie er gefallen ist.</p><div class="person"><span class="avatar">?</span><span><strong>(Name einfügen)</strong><small>(Kontext einfügen)</small></span></div></div>
-<div class="quote reveal d1"><p>An dieser Stelle erzählt jemand, was sich bei ihm verändert hat – ohne großes Wort, einfach klar.</p><div class="person"><span class="avatar">?</span><span><strong>(Name einfügen)</strong><small>(Kontext einfügen)</small></span></div></div>
-<div class="quote reveal d2"><p>Hier schreibe ich eine Rückmeldung, die zeigt, wie klein der erste Schritt war und wie viel er bewirkt hat.</p><div class="person"><span class="avatar">?</span><span><strong>(Name einfügen)</strong><small>(Kontext einfügen)</small></span></div></div>
-<div class="quote reveal d3"><p>An dieser Stelle steht ein Satz von jemandem, der mir vertraut hat. Die Freigabe liegt vor.</p><div class="person"><span class="avatar">?</span><span><strong>(Name einfügen)</strong><small>(Kontext einfügen)</small></span></div></div>
+<div class="rev">
+<div class="rev-track" id="rev-track" tabindex="0" role="region" aria-label="Bewertungen">
+<div class="rev-slide"><div class="quote reveal"><p>Hier steht ein Satz, den mir jemand nach unserer Arbeit gesagt hat. Genau so, wie er gefallen ist.</p><div class="person"><span class="avatar">?</span><span><strong>(Name einfügen)</strong><small>(Kontext einfügen)</small></span></div></div></div>
+<div class="rev-slide"><div class="quote reveal d1"><p>An dieser Stelle erzählt jemand, was sich bei ihm verändert hat – ohne großes Wort, einfach klar.</p><div class="person"><span class="avatar">?</span><span><strong>(Name einfügen)</strong><small>(Kontext einfügen)</small></span></div></div></div>
+<div class="rev-slide"><div class="quote reveal d2"><p>Hier schreibe ich eine Rückmeldung, die zeigt, wie klein der erste Schritt war und wie viel er bewirkt hat.</p><div class="person"><span class="avatar">?</span><span><strong>(Name einfügen)</strong><small>(Kontext einfügen)</small></span></div></div></div>
+<div class="rev-slide"><div class="quote reveal d3"><p>An dieser Stelle steht ein Satz von jemandem, der mir vertraut hat. Die Freigabe liegt vor.</p><div class="person"><span class="avatar">?</span><span><strong>(Name einfügen)</strong><small>(Kontext einfügen)</small></span></div></div></div>
 </div>
-<div class="c spaced"><a class="btn ghost" data-bind="reviews" data-href target="_blank" rel="noopener">Weitere Bewertungen ansehen</a></div>
+<div class="rev-nav">
+<button class="rev-btn" id="rev-prev" type="button" aria-label="Vorherige Bewertungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+<div class="rev-dots" id="rev-dots" aria-label="Bewertungsseiten"></div>
+<button class="rev-btn" id="rev-next" type="button" aria-label="Nächste Bewertungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+</div>
+</div>
 </div>
 </section>
 <section class="sec tint-2">
@@ -90,6 +96,6 @@
 <span class="fb-dot" aria-hidden="true"></span>
 </button>
 </div>
-<script src="assets/site.js?v=3" defer></script>
+<script src="assets/site.js?v=6" defer></script>
 </body>
 </html>

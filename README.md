@@ -51,7 +51,7 @@ var SITE = {
 | `city` / `address` | Ort und Anschrift |
 | `calendly` | Profil-Link als Fallback und für Pop-ups |
 | `calendlyEvent` | Konkreter 30-Minuten-Termin für den eingebetteten Kalender |
-| `reviews` | Link auf ein Bewertungsprofil; leer = Button auf `erfahrungen.html` deaktiviert |
+| `reviews` | Optionaler Link auf ein Bewertungsprofil; auf `erfahrungen.html` gibt es dafür keinen Button mehr |
 | `video` | Pfad zum Video; leer = Platzhalter mit Play-Button auf `ueber-mich.html` |
 | `requireConsent` | `false` = Kalender lädt automatisch; `true` = erst nach Klick |
 | `hideGdprBanner` | `true` = Calendly-eigener Banner wird ausgeblendet |
@@ -123,11 +123,18 @@ Verwendet wird der Termintyp `30 Minute Meeting`:
 https://calendly.com/oleksiizotov06/30min
 ```
 
-- `termin.html` lädt den Kalender automatisch, sobald er in die Nähe des sichtbaren Bereichs kommt.
+- `termin.html` lädt den Kalender automatisch, sobald er in die Nähe des sichtbaren Bereichs kommt. Währenddessen bleibt eine klare Ladeanzeige stehen; sie verschwindet erst, wenn der iframe wirklich geladen ist.
 - Die Farben werden über die URL an die Website-Palette angepasst: `F7F5EF`, `222222`, `1F2E44`. Je nach Calendly-Tarif können sie ignoriert werden.
-- Auf `kontakt.html` öffnet ein Button den Kalender als Pop-up.
-- Falls Calendly nach 12 Sekunden nicht lädt oder blockiert ist, erscheint ein Fallback mit Direktlink und E-Mail.
+- Auf `kontakt.html` öffnet ein Button den Kalender als Pop-up; während des Ladens steht dort «Kalender wird geladen …».
+- Falls Calendly nach 15 Sekunden nicht lädt oder blockiert ist, erscheint ein Fallback mit Direktlink und E-Mail.
+- Die drei Schritte unter dem Kalender sind zentriert. Schritt 1 leuchtet nach dem Laden blau auf, Schritt 2 bei einer Interaktion mit dem Kalender, Schritt 3 nach der Bestätigung durch Calendly. Eine exakte Verfolgung der Auswahl innerhalb des fremden iframes ist nicht möglich; die Anzeige ist eine bestmögliche Annäherung.
 - In Calendly prüfen: verbundener Zielkalender, Konfliktprüfung, Puffer, Vorlauf, Timezone Europe/Berlin und eine Testbuchung.
+
+## Bewertungen und Abstände
+
+- Auf `erfahrungen.html` steht statt des Buttons eine ruhige Karussell-Steuerung: links/rechts Pfeile, Punkte, Tastaturpfeile und Wischen auf dem Handy. Auf dem Desktop sind zwei Bewertungen sichtbar, auf dem Handy eine.
+- Alle Sektionen nutzen denselben Wert `--sec-y`: `clamp(60px,6vw,80px)`. Es gibt keine Sonderabstände zwischen einzelnen Abschnitten.
+- Die platzierte Kontakt-Schaltfläche wechselt über dem dunklen Footer automatisch auf Creme mit Navy-Text und bleibt dadurch sichtbar.
 
 ## Lokal ansehen
 
