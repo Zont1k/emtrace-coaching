@@ -95,7 +95,7 @@ Eine druckbare Übersicht mit allen Farben, Schriftschnitten und Kontrastregeln 
 
 ## Seiten und Inhalte
 
-`index.html` bleibt die Hauptseite und wiederholt keine Unterseiten. Sie ist jetzt klar in kurze, eigenständige Blöcke gegliedert: Einstieg, «Kennst du das?», «Drei Zustände. Ein Muster.», Selbstcheck, «Worum es geht», «Heute und danach», «Für wen das ist – und für wen nicht» und ein Termin-Button.
+`index.html` bleibt die Hauptseite und wiederholt keine Unterseiten. Der Einstieg füllt bei jeder Zoomstufe den sichtbaren Bereich; erst beim Scrollen beginnt «Kennst du das?». Danach folgen kurze, eigenständige Blöcke: «Drei Zustände. Ein Muster.», Selbstcheck, «Worum es geht», «Heute und danach», «Für wen das ist – und für wen nicht» und ein Termin-Button.
 
 Der Selbstcheck ist bewusst einfach: drei Buttons, keine Anmeldung, keine Speicherung. Nach einem Klick erscheint ein Platzhalter mit Ekis Vermutung. Die Antworttexte kommen später in `index.html` und der Button-Text bei Bedarf ebenfalls dort.
 
@@ -118,7 +118,7 @@ Rechtstexte sind Vorlagen und keine Rechtsberatung. Vor Veröffentlichung einmal
 
 ## Fotos und Video
 
-- Die zwei Porträts liegen bereits als `assets/portrait.jpg` und `assets/about.jpg` vor und werden auf der Startseite und auf `ueber-mich.html` gezeigt.
+- Das breite Foto `assets/about.jpg` steht groß im Einstieg der Startseite; das Hochformat `assets/portrait.jpg` steht einmalig auf `ueber-mich.html`. Damit erscheint kein doppeltes Bild auf derselben Seite.
 - Die drei Workshop-Bilder liegen als `assets/workshop-1.jpg`, `assets/workshop-2.jpg` und `assets/workshop-3.jpg` vor und erscheinen in der Galerie auf `workshop.html`.
 - Alle Bilder sind auf maximal 1600 Pixel verkleinert und auf `draggable="false"`, `user-select:none` sowie unterdrücktes Kontextmenü/Dragstart gesetzt. Das verhindert versehentliches Ziehen oder Rechtsklick-Kopieren; einen entschlossenen Download über Netzwerk oder DevTools kann keine reine Website verhindern.
 - Für das Video `assets/intro.mp4` ablegen und den Pfad in `SITE.video` eintragen. Ohne Eintrag bleibt der Play-Platzhalter sichtbar.
@@ -133,9 +133,9 @@ https://calendly.com/oleksiizotov06/30min
 ```
 
 - `termin.html` lädt den Kalender automatisch, sobald er in die Nähe des sichtbaren Bereichs kommt. Die eigene Kopfzeile über dem Kalender ist entfernt; es gibt nur noch das Panel von Calendly selbst.
-- Während des Ladens steht eine klare Ladeanzeige. Sie verschwindet erst, wenn der iframe wirklich geladen ist. Das offizielle Ereignis `calendly.page_height` passt die Höhe an den Inhalt an, sodass der Kalender nicht zusätzlich innerlich scrollen muss.
+- Es gibt nur noch die Ladeanzeige von Calendly selbst. Die eigene Ladeanzeige wurde entfernt; die Seite erkennt das fertige Laden am iframe und stoppt damit die Erneut-Prüfungen. Das offizielle Ereignis `calendly.page_height` passt die Höhe an den Inhalt an.
 - Die Farben werden über die URL an die Website-Palette angepasst: `F7F5EF`, `222222`, `1F2E44`. Je nach Calendly-Tarif können sie ignoriert werden.
-- Auf `kontakt.html` öffnet ein Button den Kalender als Pop-up; während des Ladens steht dort «Kalender wird geladen …».
+- Auf `kontakt.html` öffnet ein Button den Kalender als Pop-up. Der Button behält seinen Text; es erscheint nur der Ladezustand im Calendly-Fenster. `hide_event_type_details=1` verhindert, dass Name, Foto und Dauer doppelt gezeigt werden. Der Link «Privacy Policy» liegt innerhalb des Calendly-iframe und kann von dieser statischen Seite nicht entfernt werden.
 - Falls Calendly nach 12 Sekunden nicht lädt oder blockiert ist, erscheint ein Fallback mit Direktlink, E-Mail-Adresse und Telefonnummer. Dort gibt es «Erneut versuchen»; zusätzlich prüft die Seite den Kalender alle 30 Sekunden erneut und stoppt diese Prüfungen nach erfolgreichem Laden.
 - Die drei Schritte unter dem Kalender sind zentriert und folgen ausschließlich den offiziellen Calendly-Nachrichten: `calendly.event_type_viewed` → Schritt 1, `calendly.date_and_time_selected` → Schritt 2, `calendly.event_scheduled` → Schritt 3. Ein bloßer Klick auf einen Tag schaltet also nicht vor; erst Tag und Uhrzeit zusammen tun das.
 - In Calendly prüfen: verbundener Zielkalender, Konfliktprüfung, Puffer, Vorlauf, Timezone Europe/Berlin und eine Testbuchung.
@@ -143,8 +143,8 @@ https://calendly.com/oleksiizotov06/30min
 ## Bewertungen und Abstände
 
 - Auf `erfahrungen.html` steht statt des Buttons eine ruhige Karussell-Steuerung: links/rechts Pfeile, Punkte, Tastaturpfeile und Wischen auf dem Handy. Auf dem Desktop sind zwei Bewertungen sichtbar, auf dem Handy eine.
-- Das Karussell läuft endlos in beide Richtungen. Dafür liegen vor und hinter den echten Karten Kopien; nach dem Überlauf springt die Ansicht unbemerkt zur entsprechenden echten Karte. Die Pfeile sind nie deaktiviert.
-- Alle Sektionen nutzen denselben Wert `--sec-y`: `clamp(60px,6vw,80px)`. Es gibt keine Sonderabstände zwischen einzelnen Abschnitten.
+- Das Karussell läuft endlos in beide Richtungen. Die Spur wird per `transform` verschoben; liegen vor und hinter den echten Karten Kopien, wird nach der Bewegung ohne sichtbaren Rücksprung auf die passende echte Karte normalisiert. Die Pfeile sind nie deaktiviert, Wischen und Tastaturpfeile funktionieren ebenfalls.
+- Alle Sektionen nutzen denselben Wert `--sec-y`: `clamp(42px,4vw,56px)`. Zusätzlich sind die Abstände zwischen Überschriften, Karten und Hinweisen gestrafft, damit die Übergänge zwischen Diagnose, Selbstcheck, «Heute und danach» und «Passend oder nicht» ruhig und gleichmäßig wirken.
 - Die platzierte Kontakt-Schaltfläche wechselt über jeder dunklen Fläche – auch über der blauen CTA-Sektion und dem Footer – auf Creme mit Navy-Text. Im Footer verwenden Link-Hover Gelb auf Navy, damit nichts mit dem Hintergrund verschmilzt.
 - Name und Navigation in der Kopfzeile liegen auf einer gemeinsamen Mittellinie; die Mobile-Navigation und der Footer bleiben ohne horizontales Überlaufen.
 
@@ -185,4 +185,4 @@ Aktuell löst `zont1k.cc` öffentlich nicht auf. Ohne DNS-Eintrag funktioniert n
 
 ## Кратко по-русски
 
-Главная страница только про главное и не повторяет метод, биографию, опыт и контакты. Логотип-иконки, золотых и любых других подчёркиваний нет; в шапке только имя `Ekkehard Plinski`. Есть два формата: личная встреча онлайн или лично и отдельная страница `workshop.html` с описанием, Ablauf и тремя фото воркшопа. Две реальные фотографии Эки уже лежат в `assets/portrait.jpg` и `assets/about.jpg`, три фото воркшопа — в `assets/workshop-1.jpg`, `assets/workshop-2.jpg`, `assets/workshop-3.jpg`; картинки уменьшены до 1600 px, защищены от перетаскивания и контекстного меню, но полностью запретить скачивание статикой невозможно. Тексты-заглушки написаны в разговорном стиле, а недостающие юридические значения прямо обозначены в скобках. Карусель отзывов бесконечная в обе стороны: по 2 карточке на десктопе и по 1 на телефоне, стрелки никогда не отключаются. Шаги под календарём идут строго по официальным сообщениям Calendly: `event_type_viewed` → 1, `date_and_time_selected` → 2, `event_scheduled` → 3; высота берётся из `page_height`. Если календарь не грузится за 12 секунд, показываются отказ, реальные e-mail и телефон, прямая ссылка и кнопка повтора; дальнейшие проверки идут каждые 30 секунд и останавливаются после успешной загрузки. Ширина `--max:1240px` оставляет достаточно воздуха при 75% zoom. Все персональные данные собраны в одном месте — `assets/site.js`.
+Главная страница только про главное и не повторяет метод, биографию, опыт и контакты. Логотип-иконки и подчёркиваний нет; в шапке только имя `Ekkehard Plinski`. Первый блок занимает весь экран при любом зуме, следующий «Kennst du das?» появляется только после скролла. На главной теперь одно крупное фото `assets/about.jpg`, а на `ueber-mich.html` — одно вертикальное `assets/portrait.jpg`; дублей на одной странице больше нет. Есть два формата: личная встреча онлайн или лично и отдельная страница `workshop.html` с описанием, Ablauf и аккуратным коллажем из трёх фото воркшопа. Все картинки уменьшены до 1600 px, защищены от перетаскивания и контекстного меню, но полностью запретить скачивание статикой невозможно. Отступы стянуты: `--sec-y` теперь `clamp(42px,4vw,56px)`, а между диагнозом и Selbstcheck, «Heute und danach» и «Passend oder nicht» нет лишних пустот. Карусель отзывов бесконечная в обе стороны через `transform`: по 2 карточке на десктопе и по 1 на телефоне, стрелки никогда не отключаются, после перехода через край незаметно происходит нормализация на настоящую карточку. Шаги под календарём идут строго по официальным сообщениям Calendly: `event_type_viewed` → 1, `date_and_time_selected` → 2, `event_scheduled` → 3; высота берётся из `page_height`. Собственная загрузка удалена — остаётся только загрузка самого Calendly; `hide_event_type_details=1` убирает дубли имени и фото. Если календарь не грузится за 12 секунд, показываются отказ, реальные e-mail и телефон, прямая ссылка и кнопка повтора; дальнейшие проверки идут каждые 30 секунд и останавливаются после успешной загрузки. Кнопка «Privacy Policy» находится внутри iframe Calendly и со стороны статического сайта не удаляется. Ширина `--max:1240px` оставляет воздух при 75% zoom. Все персональные данные собраны в `assets/site.js`.

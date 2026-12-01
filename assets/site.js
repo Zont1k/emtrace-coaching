@@ -16,6 +16,7 @@ var SITE = {
   "use strict";
 
   var doc = document;
+  var win = window;
   var $ = function (id) { return doc.getElementById(id); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || doc).querySelectorAll(sel)); };
   var q = function (sel, root) { return (root || doc).querySelector(sel); };
@@ -189,11 +190,15 @@ var SITE = {
     if (!count) return;
     var per = 2;
     var pages = 1;
+    var index = 0;
     var page = 0;
     var slides = [];
+    var step = 0;
     var animating = false;
-    var normalizeTimer = null;
     var lastPer = 0;
+    var dragging = false;
+    var startX = 0;
+    var moveX = 0;
 
     function cleanClone(node) {
       var items = [node].concat(Array.prototype.slice.call(node.querySelectorAll(".reveal")));
@@ -201,12 +206,12 @@ var SITE = {
       node.setAttribute("aria-hidden", "true");
       return node;
     }
-    function realStart(p) { return count + p * per; }
-    function cloneStart(p) { return p * per; }
-    function afterStart(p) { return count * 2 + p * per; }
-    function jump(index) {
-      var el = slides[index];
-      if (el) track.scrollLeft = el.offsetLeft;
+    function pageOf(i) { return ((((i - count) / per) % pages) + pages) % pages; }
+    function measure() {
+      var styles = win.getComputedStyle(track);
+      var gap = parseFloat(styles.columnGap || styles.gap) || 0;
+      var width = slides[0] ? slides[0].getBoundingClientRect().width : 0;
+      step = (width + gap) * per;
     }
     function update() {
       $$("button", dots).forEach(function (b, i) {
@@ -219,61 +224,53 @@ var SITE = {
       page = ((p % pages) + pages) % pages;
       update();
     }
-    function scrollToIndex(index, done) {
-      var el = slides[index];
-      if (!el) { animating = false; return; }
+    function place(i, animate) {
+      index = i;
+      if (!animate) track.style.transition = "none";
+      track.style.transform = "translate3d(" + (-index * step) + "px,0,0)";
+      if (!animate) {
+        void track.offsetWidth;
+        track.style.transition = "";
+      }
+    }
+    function normalize(target) {
+      var wrapped = (((target - count) % count) + count) % count + count;
+      place(wrapped, false);
+      setPage(pageOf(wrapped));
+    }
+    function animateTo(target, targetPage) {
       animating = true;
+      place(target, true);
+      setPage(targetPage);
       var finished = false;
       function finish() {
         if (finished) return;
         finished = true;
-        track.removeEventListener("scrollend", finish);
-        window.clearTimeout(timer);
-        if (done) done();
+        track.removeEventListener("transitionend", onEnd);
+        win.clearTimeout(timer);
+        normalize(target);
         animating = false;
-        update();
       }
-      track.addEventListener("scrollend", finish, { once: true });
-      var timer = window.setTimeout(finish, 520);
-      track.scrollTo({ left: el.offsetLeft, behavior: "smooth" });
+      function onEnd(e) {
+        if (e.target !== track || e.propertyName !== "transform") return;
+        finish();
+      }
+      track.addEventListener("transitionend", onEnd);
+      var timer = win.setTimeout(finish, 560);
     }
-    function step(dir) {
-      if (pages < 2) return;
-      if (dir > 0 && page === pages - 1) {
-        scrollToIndex(afterStart(0), function () { jump(realStart(0)); setPage(0); });
-        return;
-      }
-      if (dir < 0 && page === 0) {
-        scrollToIndex(cloneStart(pages - 1), function () { jump(realStart(pages - 1)); setPage(pages - 1); });
-        return;
-      }
-      var target = (page + dir + pages) % pages;
-      scrollToIndex(realStart(target), function () { setPage(target); });
+    function slide(dir) {
+      if (animating || pages < 2) return;
+      var target = index + dir * per;
+      animateTo(target, pageOf(target));
     }
     function go(p) {
-      var target = ((p % pages) + pages) % pages;
-      if (target === page) return;
-      scrollToIndex(realStart(target), function () { setPage(target); });
-    }
-    function nearest() {
-      var best = { index: realStart(0), page: 0, distance: Infinity };
-      for (var p = 0; p < pages; p++) {
-        [cloneStart(p), realStart(p), afterStart(p)].forEach(function (index) {
-          var el = slides[index];
-          if (!el) return;
-          var d = Math.abs(track.scrollLeft - el.offsetLeft);
-          if (d < best.distance) best = { index: index, page: p, distance: d };
-        });
-      }
-      return best;
-    }
-    function normalize() {
-      var m = nearest();
-      if (m.page !== page) setPage(m.page);
-      if (m.index < count || m.index >= count * 2) jump(realStart(m.page));
+      if (animating) return;
+      var targetPage = ((p % pages) + pages) % pages;
+      if (targetPage === page) return;
+      animateTo(count + targetPage * per, targetPage);
     }
     function build() {
-      per = window.matchMedia && window.matchMedia("(max-width:900px)").matches ? 1 : 2;
+      per = win.matchMedia && win.matchMedia("(max-width:900px)").matches ? 1 : 2;
       pages = Math.max(1, Math.ceil(count / per));
       lastPer = per;
       var before = originals.map(function (el) { return cleanClone(el.cloneNode(true)); });
@@ -293,27 +290,51 @@ var SITE = {
           dots.appendChild(b);
         })(i);
       }
+      measure();
       setPage(0);
-      jump(realStart(0));
+      place(count, false);
     }
-    prev.addEventListener("click", function () { step(-1); });
-    next.addEventListener("click", function () { step(1); });
+    function pointerDown(e) {
+      if (animating || (e.pointerType === "mouse" && e.button !== 0)) return;
+      dragging = true;
+      startX = e.clientX;
+      moveX = 0;
+      track.style.transition = "none";
+      if (track.setPointerCapture) track.setPointerCapture(e.pointerId);
+    }
+    function pointerMove(e) {
+      if (!dragging) return;
+      moveX = e.clientX - startX;
+      if (Math.abs(moveX) > Math.abs(e.clientY - startY) && e.cancelable) e.preventDefault();
+      track.style.transform = "translate3d(" + (-index * step + moveX) + "px,0,0)";
+    }
+    function pointerUp(e) {
+      if (!dragging) return;
+      dragging = false;
+      track.style.transition = "";
+      var dx = typeof e.clientX === "number" ? e.clientX - startX : moveX;
+      if (Math.abs(dx) > 45) slide(dx < 0 ? 1 : -1);
+      else place(index, true);
+    }
+    prev.addEventListener("click", function () { slide(-1); });
+    next.addEventListener("click", function () { slide(1); });
     track.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); slide(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); slide(-1); }
     });
-    track.addEventListener("scroll", function () {
-      if (animating) return;
-      var m = nearest();
-      if (m.page !== page) setPage(m.page);
-      window.clearTimeout(normalizeTimer);
-      normalizeTimer = window.setTimeout(normalize, 170);
-    }, { passive: true });
+    track.addEventListener("pointerdown", pointerDown);
+    track.addEventListener("pointermove", pointerMove);
+    win.addEventListener("pointerup", pointerUp);
+    win.addEventListener("pointercancel", pointerUp);
     function onResize() {
-      var m = window.matchMedia && window.matchMedia("(max-width:900px)").matches ? 1 : 2;
+      var m = win.matchMedia && win.matchMedia("(max-width:900px)").matches ? 1 : 2;
       if (m !== lastPer) build();
+      else {
+        measure();
+        place(index, false);
+      }
     }
-    window.addEventListener("resize", onResize);
+    win.addEventListener("resize", onResize);
     build();
   }
 
@@ -360,7 +381,7 @@ var SITE = {
     base = base.replace(/[?&].*$/, "");
     var qp = [];
     if (SITE.hideGdprBanner) qp.push("hide_gdpr_banner=1");
-    qp.push("background_color=F7F5EF", "text_color=222222", "primary_color=1F2E44");
+    qp.push("hide_event_type_details=1", "background_color=F7F5EF", "text_color=222222", "primary_color=1F2E44");
     return base + (base.indexOf("?") >= 0 ? "&" : "?") + qp.join("&");
   }
 
@@ -447,11 +468,7 @@ var SITE = {
       var current = ++calAttempt;
       var box = $("cal");
       if (!box) return;
-      var overlay = doc.createElement("div");
-      overlay.className = "cal-loading";
-      overlay.innerHTML = '<span class="spin" aria-hidden="true"></span><span>Kalender wird geladen …</span>';
       box.innerHTML = "";
-      box.appendChild(overlay);
       if (calHeight) box.style.height = calHeight + "px";
       loadCalendly().then(function () {
         if (current !== calAttempt) return;
@@ -462,7 +479,6 @@ var SITE = {
           if (done || current !== calAttempt) return;
           done = true;
           if (mo) mo.disconnect();
-          if (overlay.parentNode) overlay.remove();
           calBusy = false;
           stopRetry();
           var currentSteps = $("book-steps");
@@ -528,19 +544,16 @@ var SITE = {
   }
 
   $$("[data-calendly-popup]").forEach(function (el) {
+    var busy = false;
     el.addEventListener("click", function (e) {
       if (el.tagName === "A") e.preventDefault();
-      if (el.disabled) return;
-      var old = el.textContent;
-      el.disabled = true;
-      el.textContent = "Kalender wird geladen …";
+      if (busy) return;
+      busy = true;
       loadCalendly().then(function () {
         window.Calendly.initPopupWidget({ url: calUrl() });
-        el.disabled = false;
-        el.textContent = old;
+        busy = false;
       }).catch(function () {
-        el.disabled = false;
-        el.textContent = old;
+        busy = false;
         window.location.href = SITE.calendlyEvent || SITE.calendly;
       });
     });
