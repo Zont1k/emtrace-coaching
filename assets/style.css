@@ -106,14 +106,8 @@ nav a:not(.btn){border:0}
 .textlink .arr{transition:transform .2s}
 .textlink:hover .arr{transform:translateX(4px)}
 
-.hero{position:relative;padding:clamp(64px,8vw,108px) 0 clamp(56px,7vw,88px)}
-.hero::before{
-  content:"";position:absolute;width:480px;height:480px;border-radius:50%;
-  right:-170px;top:-210px;background:radial-gradient(circle,var(--gold),transparent 68%);
-  opacity:.16;pointer-events:none;
-}
+.hero{padding:clamp(64px,8vw,108px) 0 clamp(56px,7vw,88px)}
 .hero.small{padding:clamp(52px,6vw,76px) 0 22px}
-.hero.small::before{width:340px;height:340px;right:-140px;top:-180px}
 .hero .lead{margin-bottom:28px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
 .trustline{display:flex;flex-wrap:wrap;gap:8px 22px;margin:28px 0 0;padding:0;list-style:none;font-size:.85rem;color:var(--slate)}
@@ -264,15 +258,7 @@ nav a:not(.btn){border:0}
 .book-steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;font-size:.9rem;color:var(--slate)}
 .book-steps b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--gelb);color:var(--navy);font-size:.78rem;font-weight:700}
 
-.cta{position:relative;overflow:hidden;text-align:center}
-.cta::before{
-  content:"";position:absolute;width:620px;height:620px;border-radius:50%;
-  right:-220px;top:-360px;background:radial-gradient(circle,var(--gold),transparent 68%);opacity:.2;pointer-events:none;
-}
-.cta::after{
-  content:"";position:absolute;width:380px;height:380px;border-radius:50%;
-  left:-220px;bottom:-280px;border:1px solid var(--gold);opacity:.45;pointer-events:none;
-}
+.cta{text-align:center}
 .cta .w{position:relative;z-index:1}
 .cta h2{max-width:720px;margin-left:auto;margin-right:auto}
 .cta .lead{margin-left:auto;margin-right:auto}
@@ -299,7 +285,6 @@ nav a:not(.btn){border:0}
 }
 .fb:hover{transform:translateY(-3px) scale(1.03);background:var(--blau);box-shadow:0 14px 34px rgba(31,46,68,.38)}
 .fb svg{width:24px;height:24px}
-.fb::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--gold)}
 .fb-dot{position:absolute;right:3px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--gelb);border:2px solid var(--navy)}
 .fc{
   width:min(312px,calc(100vw - 40px));background:var(--white);border:1px solid var(--grid);
