@@ -20,6 +20,7 @@ var SITE = {
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || doc).querySelectorAll(sel)); };
   var q = function (sel, root) { return (root || doc).querySelector(sel); };
   var bookStep = function () {};
+  var setCalHeight = function () {};
 
   doc.documentElement.classList.remove("no-js");
 
@@ -97,19 +98,22 @@ var SITE = {
         if (fb) fb.focus();
       }
     });
-    var ft = q(".ft");
-    if (ft) {
-      function syncFooter() {
-        var r = ft.getBoundingClientRect();
-        fw.classList.toggle("on-dark", r.top < window.innerHeight - 24 && r.bottom > 0);
-      }
-      window.addEventListener("scroll", syncFooter, { passive: true });
-      window.addEventListener("resize", syncFooter);
-      syncFooter();
-      if ("IntersectionObserver" in window) {
-        var fio = new IntersectionObserver(syncFooter, { rootMargin: "0px 0px -24px 0px" });
-        fio.observe(ft);
-      }
+    var darkParts = $$(".dark,.navy,.ft");
+    function syncDark() {
+      var r = fb.getBoundingClientRect();
+      var y = r.top + r.height / 2;
+      var hit = darkParts.some(function (part) {
+        var p = part.getBoundingClientRect();
+        return p.top <= y && p.bottom >= y;
+      });
+      fw.classList.toggle("on-dark", hit);
+    }
+    window.addEventListener("scroll", syncDark, { passive: true });
+    window.addEventListener("resize", syncDark);
+    syncDark();
+    if ("IntersectionObserver" in window && darkParts.length) {
+      var dio = new IntersectionObserver(syncDark, { rootMargin: "0px 0px -24px 0px" });
+      darkParts.forEach(function (part) { dio.observe(part); });
     }
   }
 
@@ -157,6 +161,11 @@ var SITE = {
     img.addEventListener("load", show);
   });
 
+  $$("img").forEach(function (img) {
+    img.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    img.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  });
+
   $$(".video-frame").forEach(function (frame) {
     var btn = q(".play", frame);
     if (!btn) return;
@@ -175,43 +184,105 @@ var SITE = {
     var next = $("rev-next");
     var dots = $("rev-dots");
     if (!track || !prev || !next || !dots) return;
-    var slides = $$(".rev-slide", track);
-    if (!slides.length) return;
-    var page = 0;
+    var originals = $$(".rev-slide", track);
+    var count = originals.length;
+    if (!count) return;
     var per = 2;
     var pages = 1;
+    var page = 0;
+    var slides = [];
+    var animating = false;
+    var normalizeTimer = null;
+    var lastPer = 0;
 
-    function metrics() {
-      per = window.matchMedia && window.matchMedia("(max-width:900px)").matches ? 1 : 2;
-      pages = Math.max(1, Math.ceil(slides.length / per));
+    function cleanClone(node) {
+      var items = [node].concat(Array.prototype.slice.call(node.querySelectorAll(".reveal")));
+      items.forEach(function (el) { el.classList.remove("reveal", "d1", "d2", "d3"); });
+      node.setAttribute("aria-hidden", "true");
+      return node;
+    }
+    function realStart(p) { return count + p * per; }
+    function cloneStart(p) { return p * per; }
+    function afterStart(p) { return count * 2 + p * per; }
+    function jump(index) {
+      var el = slides[index];
+      if (el) track.scrollLeft = el.offsetLeft;
     }
     function update() {
       $$("button", dots).forEach(function (b, i) {
         b.classList.toggle("on", i === page);
-        b.setAttribute("aria-current", i === page ? "true" : "false");
+        if (i === page) b.setAttribute("aria-current", "true");
+        else b.removeAttribute("aria-current");
       });
-      prev.disabled = page <= 0;
-      next.disabled = page >= pages - 1;
     }
-    function go(index) {
-      page = Math.max(0, Math.min(pages - 1, index));
-      var target = slides[page * per];
-      if (target) track.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
+    function setPage(p) {
+      page = ((p % pages) + pages) % pages;
       update();
     }
-    function fromScroll() {
-      var best = 0;
-      var dist = Infinity;
-      for (var i = 0; i < pages; i++) {
-        var el = slides[i * per];
-        if (!el) continue;
-        var d = Math.abs(track.scrollLeft - el.offsetLeft);
-        if (d < dist) { dist = d; best = i; }
+    function scrollToIndex(index, done) {
+      var el = slides[index];
+      if (!el) { animating = false; return; }
+      animating = true;
+      var finished = false;
+      function finish() {
+        if (finished) return;
+        finished = true;
+        track.removeEventListener("scrollend", finish);
+        window.clearTimeout(timer);
+        if (done) done();
+        animating = false;
+        update();
+      }
+      track.addEventListener("scrollend", finish, { once: true });
+      var timer = window.setTimeout(finish, 520);
+      track.scrollTo({ left: el.offsetLeft, behavior: "smooth" });
+    }
+    function step(dir) {
+      if (pages < 2) return;
+      if (dir > 0 && page === pages - 1) {
+        scrollToIndex(afterStart(0), function () { jump(realStart(0)); setPage(0); });
+        return;
+      }
+      if (dir < 0 && page === 0) {
+        scrollToIndex(cloneStart(pages - 1), function () { jump(realStart(pages - 1)); setPage(pages - 1); });
+        return;
+      }
+      var target = (page + dir + pages) % pages;
+      scrollToIndex(realStart(target), function () { setPage(target); });
+    }
+    function go(p) {
+      var target = ((p % pages) + pages) % pages;
+      if (target === page) return;
+      scrollToIndex(realStart(target), function () { setPage(target); });
+    }
+    function nearest() {
+      var best = { index: realStart(0), page: 0, distance: Infinity };
+      for (var p = 0; p < pages; p++) {
+        [cloneStart(p), realStart(p), afterStart(p)].forEach(function (index) {
+          var el = slides[index];
+          if (!el) return;
+          var d = Math.abs(track.scrollLeft - el.offsetLeft);
+          if (d < best.distance) best = { index: index, page: p, distance: d };
+        });
       }
       return best;
     }
+    function normalize() {
+      var m = nearest();
+      if (m.page !== page) setPage(m.page);
+      if (m.index < count || m.index >= count * 2) jump(realStart(m.page));
+    }
     function build() {
-      metrics();
+      per = window.matchMedia && window.matchMedia("(max-width:900px)").matches ? 1 : 2;
+      pages = Math.max(1, Math.ceil(count / per));
+      lastPer = per;
+      var before = originals.map(function (el) { return cleanClone(el.cloneNode(true)); });
+      var after = originals.map(function (el) { return cleanClone(el.cloneNode(true)); });
+      track.innerHTML = "";
+      before.forEach(function (el) { track.appendChild(el); });
+      originals.forEach(function (el) { track.appendChild(el); });
+      after.forEach(function (el) { track.appendChild(el); });
+      slides = before.concat(originals, after);
       dots.innerHTML = "";
       for (var i = 0; i < pages; i++) {
         (function (index) {
@@ -222,27 +293,28 @@ var SITE = {
           dots.appendChild(b);
         })(i);
       }
-      page = 0;
-      track.scrollLeft = 0;
-      update();
+      setPage(0);
+      jump(realStart(0));
     }
-    prev.addEventListener("click", function () { go(page - 1); });
-    next.addEventListener("click", function () { go(page + 1); });
+    prev.addEventListener("click", function () { step(-1); });
+    next.addEventListener("click", function () { step(1); });
     track.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight") { e.preventDefault(); go(page + 1); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); go(page - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
     });
     track.addEventListener("scroll", function () {
-      var p = fromScroll();
-      if (p !== page) { page = p; update(); }
+      if (animating) return;
+      var m = nearest();
+      if (m.page !== page) setPage(m.page);
+      window.clearTimeout(normalizeTimer);
+      normalizeTimer = window.setTimeout(normalize, 170);
     }, { passive: true });
-    var lastPer = 0;
     function onResize() {
       var m = window.matchMedia && window.matchMedia("(max-width:900px)").matches ? 1 : 2;
-      if (m !== lastPer) { lastPer = m; build(); }
+      if (m !== lastPer) build();
     }
     window.addEventListener("resize", onResize);
-    onResize();
+    build();
   }
 
   function initBookSteps() {
@@ -254,28 +326,21 @@ var SITE = {
       items.forEach(function (li, i) {
         var num = i + 1;
         li.classList.toggle("on", num === n);
-        li.classList.toggle("done", num < n);
+        li.classList.toggle("done", num > 0 && num < n);
       });
     }
     bookStep = setStep;
-    var box = $("cal-box") || $("cal");
-    if (box) {
-      box.addEventListener("click", function () {
-        if (box.querySelector("iframe")) setStep(2);
-      });
-      window.addEventListener("blur", function () {
-        window.setTimeout(function () {
-          var a = doc.activeElement;
-          if (a && a.tagName === "IFRAME" && box.contains(a)) setStep(2);
-        }, 0);
-      });
-    }
     window.addEventListener("message", function (e) {
-      if (e.origin.indexOf("calendly.com") < 0) return;
-      var raw = "";
-      try { raw = typeof e.data === "string" ? e.data : JSON.stringify(e.data || {}); } catch (err) { raw = ""; }
-      if (/event_scheduled|booking_created/.test(raw)) { setStep(3); return; }
-      if (/date|time_selected|event_type_selected/.test(raw)) setStep(2);
+      if (!/^https:\/\/(www\.)?calendly\.com$/.test(e.origin)) return;
+      var data = e.data;
+      if (typeof data === "string") {
+        try { data = JSON.parse(data); } catch (err) { return; }
+      }
+      if (!data || !data.event) return;
+      if (data.event === "calendly.event_type_viewed") setStep(1);
+      else if (data.event === "calendly.date_and_time_selected") setStep(2);
+      else if (data.event === "calendly.event_scheduled") setStep(3);
+      else if (data.event === "calendly.page_height") setCalHeight(data.payload && data.payload.height);
     });
   }
 
@@ -284,6 +349,11 @@ var SITE = {
 
   var calLoaded = false;
   var calLoading = null;
+  var calBusy = false;
+  var calAttempt = 0;
+  var retryTimer = null;
+  var calHeight = 0;
+  var initInline = function () {};
 
   function calUrl() {
     var base = SITE.calendlyEvent || SITE.calendly || "";
@@ -297,10 +367,12 @@ var SITE = {
   function loadCalendly() {
     if (calLoaded && window.Calendly) return Promise.resolve();
     if (calLoading) return calLoading;
-    var css = doc.createElement("link");
-    css.rel = "stylesheet";
-    css.href = "https://assets.calendly.com/assets/external/widget.css";
-    doc.head.appendChild(css);
+    if (!q('link[href="https://assets.calendly.com/assets/external/widget.css"]')) {
+      var css = doc.createElement("link");
+      css.rel = "stylesheet";
+      css.href = "https://assets.calendly.com/assets/external/widget.css";
+      doc.head.appendChild(css);
+    }
     calLoading = new Promise(function (resolve, reject) {
       var s = doc.createElement("script");
       s.src = "https://assets.calendly.com/assets/external/widget.js";
@@ -312,37 +384,89 @@ var SITE = {
     return calLoading;
   }
 
+  function stopRetry() {
+    if (retryTimer !== null) {
+      window.clearInterval(retryTimer);
+      retryTimer = null;
+    }
+  }
+
+  function scheduleRetry() {
+    if (retryTimer !== null) return;
+    retryTimer = window.setInterval(function () {
+      if (doc.hidden) return;
+      calBusy = false;
+      initInline();
+    }, 30000);
+  }
+
+  setCalHeight = function (height) {
+    var box = $("cal");
+    if (!box) return;
+    var h = Number(height);
+    if (!isFinite(h) || h <= 0) return;
+    calHeight = h;
+    var reserve = window.innerWidth <= 640 ? 120 : 150;
+    var max = Math.max(360, window.innerHeight - reserve);
+    box.style.height = Math.min(Math.max(h, 360), max) + "px";
+  };
+
+  window.addEventListener("resize", function () {
+    if (calHeight) setCalHeight(calHeight);
+  });
+
   function fallback(box) {
     var url = SITE.calendlyEvent || SITE.calendly || "termin.html";
+    var mail = SITE.email || "";
+    var phone = SITE.phone || "";
+    var digits = String(phone).replace(/[^+\d]/g, "");
     box.innerHTML =
       '<div class="cal-fallback">' +
-      '<h3>Kalender gerade nicht verfügbar</h3>' +
-      '<p>Schreib mir kurz oder buche direkt über Calendly.</p>' +
+      '<h3>Leider ist der Kalender gerade nicht verfügbar.</h3>' +
+      '<p>Schreib mir kurz oder ruf mich an. Ich melde mich persönlich.</p>' +
+      '<p><a href="mailto:' + mail + '">' + mail + '</a></p>' +
+      '<p><a href="tel:' + digits + '">' + phone + '</a></p>' +
       '<a class="btn" href="' + url + '" target="_blank" rel="noopener">Direkt zu Calendly</a>' +
-      '<a class="btn ghost" href="mailto:' + SITE.email + '">E-Mail schreiben</a>' +
+      '<button class="btn ghost" type="button" id="cal-retry">Erneut versuchen</button>' +
       '</div>';
+    var retry = $("cal-retry");
+    if (retry) retry.addEventListener("click", function () {
+      stopRetry();
+      calBusy = false;
+      initInline();
+    });
+    bookStep(0);
+    scheduleRetry();
   }
 
   var cal = $("cal");
   if (cal) {
-    function initInline() {
-      var box = $("cal-box") || cal;
+    initInline = function () {
+      if (calBusy) return;
+      calBusy = true;
+      var current = ++calAttempt;
+      var box = $("cal");
+      if (!box) return;
       var overlay = doc.createElement("div");
       overlay.className = "cal-loading";
       overlay.innerHTML = '<span class="spin" aria-hidden="true"></span><span>Kalender wird geladen …</span>';
       box.innerHTML = "";
       box.appendChild(overlay);
+      if (calHeight) box.style.height = calHeight + "px";
       loadCalendly().then(function () {
+        if (current !== calAttempt) return;
         var done = false;
         var iframe = null;
         var mo = null;
         function ready() {
-          if (done) return;
+          if (done || current !== calAttempt) return;
           done = true;
           if (mo) mo.disconnect();
           if (overlay.parentNode) overlay.remove();
-          var current = $("book-steps");
-          if (current && !current.querySelector("li.on")) bookStep(1);
+          calBusy = false;
+          stopRetry();
+          var currentSteps = $("book-steps");
+          if (currentSteps && !currentSteps.querySelector("li.on")) bookStep(1);
         }
         function watch() {
           var f = box.querySelector("iframe");
@@ -362,16 +486,19 @@ var SITE = {
           mo.observe(box, { childList: true, subtree: true });
         }
         window.setTimeout(function () {
-          if (!done) {
+          if (!done && current === calAttempt) {
             fallback(box);
-            bookStep(0);
+            calBusy = false;
           }
-        }, 15000);
-      }).catch(function () { fallback(box); });
-    }
+        }, 12000);
+      }).catch(function () {
+        if (current !== calAttempt) return;
+        fallback(box);
+        calBusy = false;
+      });
+    };
 
     if (SITE.requireConsent) {
-      cal.classList.add("cal-box");
       cal.innerHTML =
         '<div class="cal-fallback">' +
         '<h3>Freie Termine ansehen</h3>' +
@@ -392,6 +519,12 @@ var SITE = {
     } else {
       initInline();
     }
+
+    window.addEventListener("online", function () {
+      stopRetry();
+      calBusy = false;
+      initInline();
+    });
   }
 
   $$("[data-calendly-popup]").forEach(function (el) {

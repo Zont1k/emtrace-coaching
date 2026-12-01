@@ -2,7 +2,7 @@
 
 Statische Website ohne Build-Schritt. Den Ordnerinhalt unverändert auf einen Webserver oder auf GitHub Pages legen.
 
-Die Seite ist bewusst ruhig und reduziert: keine Logo-Ikone, keine Gold-Unterstreichungen, keine doppelten Inhalte auf der Startseite. In der Kopfzeile steht nur der Name `Ekkehard Plinski`. Alle Seiten sind mit Red Hat Display (400 / 500 / 700) und der fest vorgegebenen Palette umgesetzt und vollständig für Mobilgeräte ausgelegt.
+Die Seite ist bewusst ruhig und reduziert: keine Logo-Ikone, keine Gold-Unterstreichungen, keine doppelten Inhalte auf der Startseite. In der Kopfzeile steht nur der Name `Ekkehard Plinski`. Es gibt zwei Angebote: das einzelne Gespräch persönlich oder online und den Workshop. Alle Seiten sind mit Red Hat Display (400 / 500 / 700) und der fest vorgegebenen Palette umgesetzt und vollständig für Mobilgeräte ausgelegt.
 
 ## Dateien
 
@@ -10,6 +10,7 @@ Die Seite ist bewusst ruhig und reduziert: keine Logo-Ikone, keine Gold-Unterstr
 index.html
 methode.html
 ueber-mich.html
+workshop.html
 erfahrungen.html
 kontakt.html
 termin.html
@@ -20,6 +21,11 @@ nutzungsbedingungen.html
 robots.txt
 assets/style.css
 assets/site.js
+assets/portrait.jpg
+assets/about.jpg
+assets/workshop-1.jpg
+assets/workshop-2.jpg
+assets/workshop-3.jpg
 ```
 
 Ein Generator wird nicht im Projekt gespeichert. Die HTML-Dateien sind fertig und können direkt bearbeitet werden.
@@ -75,7 +81,7 @@ Feste Tokens in `assets/style.css`:
 --cream: #F7F5EF;
 ```
 
-Zusätzlich wird nur `Weiß` als Flächen- und Textfarbe verwendet. Es gibt keine Zwischentöne.
+Zusätzlich wird nur `Weiß` als Flächen- und Textfarbe verwendet. Es gibt keine Zwischentöne, keine `rgba()`-Farben und keine neuen Hex-Werte. Die Breite liegt bei `--max:1240px`, damit die Seite auch bei 75 % Zoom noch genug Luft hat.
 
 - Auf Gelb steht immer Navy-Text.
 - Gelb wird nie als Schriftfarbe auf Weiß verwendet.
@@ -95,9 +101,10 @@ Der Selbstcheck ist bewusst einfach: drei Buttons, keine Anmeldung, keine Speich
 
 | Seite | Was noch ersetzt werden muss |
 |---|---|
-| `index.html` | Antworten des Selbstcheck, echte Sätze in den Diagnose-Karten, Foto `portrait.jpg` |
+| `index.html` | Antworten des Selbstcheck, echte Sätze in den Diagnose-Karten |
 | `methode.html` | Ablauf, Haltung, FAQ-Antworten, Honorar, Dauer, Format |
-| `ueber-mich.html` | Geschichte, Werdegang, Qualifikationen, Foto `about.jpg`, Video |
+| `ueber-mich.html` | Geschichte, Werdegang, Qualifikationen, Video |
+| `workshop.html` | Thema, Dauer, Gruppengröße, Ort, Kosten, Termine und Freigaben für die Bilder |
 | `erfahrungen.html` | Freigegebene Stimmen und zwei Fallbeispiele; optional `SITE.reviews` |
 | `kontakt.html` | Antwortzeit, Erreichbarkeit, konkrete Hinweise |
 | `termin.html` | Kosten, Format, Absagefrist |
@@ -111,7 +118,9 @@ Rechtstexte sind Vorlagen und keine Rechtsberatung. Vor Veröffentlichung einmal
 
 ## Fotos und Video
 
-- `assets/portrait.jpg` und `assets/about.jpg` ablegen. Die `<img data-auto>`-Elemente erscheinen automatisch; die weißen Rahmen mit `Foto / Hier Foto einfügen` verschwinden dann.
+- Die zwei Porträts liegen bereits als `assets/portrait.jpg` und `assets/about.jpg` vor und werden auf der Startseite und auf `ueber-mich.html` gezeigt.
+- Die drei Workshop-Bilder liegen als `assets/workshop-1.jpg`, `assets/workshop-2.jpg` und `assets/workshop-3.jpg` vor und erscheinen in der Galerie auf `workshop.html`.
+- Alle Bilder sind auf maximal 1600 Pixel verkleinert und auf `draggable="false"`, `user-select:none` sowie unterdrücktes Kontextmenü/Dragstart gesetzt. Das verhindert versehentliches Ziehen oder Rechtsklick-Kopieren; einen entschlossenen Download über Netzwerk oder DevTools kann keine reine Website verhindern.
 - Für das Video `assets/intro.mp4` ablegen und den Pfad in `SITE.video` eintragen. Ohne Eintrag bleibt der Play-Platzhalter sichtbar.
 - Keine Bildrechte vergessen: nur freigegebene Fotos verwenden.
 
@@ -123,18 +132,21 @@ Verwendet wird der Termintyp `30 Minute Meeting`:
 https://calendly.com/oleksiizotov06/30min
 ```
 
-- `termin.html` lädt den Kalender automatisch, sobald er in die Nähe des sichtbaren Bereichs kommt. Währenddessen bleibt eine klare Ladeanzeige stehen; sie verschwindet erst, wenn der iframe wirklich geladen ist.
+- `termin.html` lädt den Kalender automatisch, sobald er in die Nähe des sichtbaren Bereichs kommt. Die eigene Kopfzeile über dem Kalender ist entfernt; es gibt nur noch das Panel von Calendly selbst.
+- Während des Ladens steht eine klare Ladeanzeige. Sie verschwindet erst, wenn der iframe wirklich geladen ist. Das offizielle Ereignis `calendly.page_height` passt die Höhe an den Inhalt an, sodass der Kalender nicht zusätzlich innerlich scrollen muss.
 - Die Farben werden über die URL an die Website-Palette angepasst: `F7F5EF`, `222222`, `1F2E44`. Je nach Calendly-Tarif können sie ignoriert werden.
 - Auf `kontakt.html` öffnet ein Button den Kalender als Pop-up; während des Ladens steht dort «Kalender wird geladen …».
-- Falls Calendly nach 15 Sekunden nicht lädt oder blockiert ist, erscheint ein Fallback mit Direktlink und E-Mail.
-- Die drei Schritte unter dem Kalender sind zentriert. Schritt 1 leuchtet nach dem Laden blau auf, Schritt 2 bei einer Interaktion mit dem Kalender, Schritt 3 nach der Bestätigung durch Calendly. Eine exakte Verfolgung der Auswahl innerhalb des fremden iframes ist nicht möglich; die Anzeige ist eine bestmögliche Annäherung.
+- Falls Calendly nach 12 Sekunden nicht lädt oder blockiert ist, erscheint ein Fallback mit Direktlink, E-Mail-Adresse und Telefonnummer. Dort gibt es «Erneut versuchen»; zusätzlich prüft die Seite den Kalender alle 30 Sekunden erneut und stoppt diese Prüfungen nach erfolgreichem Laden.
+- Die drei Schritte unter dem Kalender sind zentriert und folgen ausschließlich den offiziellen Calendly-Nachrichten: `calendly.event_type_viewed` → Schritt 1, `calendly.date_and_time_selected` → Schritt 2, `calendly.event_scheduled` → Schritt 3. Ein bloßer Klick auf einen Tag schaltet also nicht vor; erst Tag und Uhrzeit zusammen tun das.
 - In Calendly prüfen: verbundener Zielkalender, Konfliktprüfung, Puffer, Vorlauf, Timezone Europe/Berlin und eine Testbuchung.
 
 ## Bewertungen und Abstände
 
 - Auf `erfahrungen.html` steht statt des Buttons eine ruhige Karussell-Steuerung: links/rechts Pfeile, Punkte, Tastaturpfeile und Wischen auf dem Handy. Auf dem Desktop sind zwei Bewertungen sichtbar, auf dem Handy eine.
+- Das Karussell läuft endlos in beide Richtungen. Dafür liegen vor und hinter den echten Karten Kopien; nach dem Überlauf springt die Ansicht unbemerkt zur entsprechenden echten Karte. Die Pfeile sind nie deaktiviert.
 - Alle Sektionen nutzen denselben Wert `--sec-y`: `clamp(60px,6vw,80px)`. Es gibt keine Sonderabstände zwischen einzelnen Abschnitten.
-- Die platzierte Kontakt-Schaltfläche wechselt über dem dunklen Footer automatisch auf Creme mit Navy-Text und bleibt dadurch sichtbar.
+- Die platzierte Kontakt-Schaltfläche wechselt über jeder dunklen Fläche – auch über der blauen CTA-Sektion und dem Footer – auf Creme mit Navy-Text. Im Footer verwenden Link-Hover Gelb auf Navy, damit nichts mit dem Hintergrund verschmilzt.
+- Name und Navigation in der Kopfzeile liegen auf einer gemeinsamen Mittellinie; die Mobile-Navigation und der Footer bleiben ohne horizontales Überlaufen.
 
 ## Lokal ansehen
 
@@ -173,4 +185,4 @@ Aktuell löst `zont1k.cc` öffentlich nicht auf. Ohne DNS-Eintrag funktioniert n
 
 ## Кратко по-русски
 
-Главная страница теперь только про главную информацию и не повторяет разделы про метод, биографию, опыт и контакты. Логотип-иконка, золотые подчёркивания и любые подчёркивания убраны. В шапке только имя. Фото — белые рамки с надписью `Foto / Hier Foto einfügen`; файлы просто кладутся в `assets/`. Тексты-заглушки написаны в разговорном стиле. В юридических страницах все недостающие значения прямо обозначены в скобках. Calendly встроен на `termin.html` и автоматически подгружается; все личные данные задаются в одном месте — `assets/site.js`.
+Главная страница только про главное и не повторяет метод, биографию, опыт и контакты. Логотип-иконки, золотых и любых других подчёркиваний нет; в шапке только имя `Ekkehard Plinski`. Есть два формата: личная встреча онлайн или лично и отдельная страница `workshop.html` с описанием, Ablauf и тремя фото воркшопа. Две реальные фотографии Эки уже лежат в `assets/portrait.jpg` и `assets/about.jpg`, три фото воркшопа — в `assets/workshop-1.jpg`, `assets/workshop-2.jpg`, `assets/workshop-3.jpg`; картинки уменьшены до 1600 px, защищены от перетаскивания и контекстного меню, но полностью запретить скачивание статикой невозможно. Тексты-заглушки написаны в разговорном стиле, а недостающие юридические значения прямо обозначены в скобках. Карусель отзывов бесконечная в обе стороны: по 2 карточке на десктопе и по 1 на телефоне, стрелки никогда не отключаются. Шаги под календарём идут строго по официальным сообщениям Calendly: `event_type_viewed` → 1, `date_and_time_selected` → 2, `event_scheduled` → 3; высота берётся из `page_height`. Если календарь не грузится за 12 секунд, показываются отказ, реальные e-mail и телефон, прямая ссылка и кнопка повтора; дальнейшие проверки идут каждые 30 секунд и останавливаются после успешной загрузки. Ширина `--max:1240px` оставляет достаточно воздуха при 75% zoom. Все персональные данные собраны в одном месте — `assets/site.js`.
