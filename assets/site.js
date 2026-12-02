@@ -72,6 +72,11 @@ var SITE = {
     mb.addEventListener("click", function () { setNav(!nav.classList.contains("open")); });
     $$("a", nav).forEach(function (a) { a.addEventListener("click", function () { setNav(false); }); });
     doc.addEventListener("keydown", function (e) { if (e.key === "Escape") setNav(false); });
+    doc.addEventListener("click", function (e) {
+      if (!nav.classList.contains("open")) return;
+      if (nav.contains(e.target) || mb.contains(e.target)) return;
+      setNav(false);
+    });
     window.addEventListener("resize", function () { if (window.innerWidth > 900) setNav(false); });
   }
 
@@ -198,6 +203,7 @@ var SITE = {
     var lastPer = 0;
     var dragging = false;
     var startX = 0;
+    var startY = 0;
     var moveX = 0;
 
     function cleanClone(node) {
@@ -298,6 +304,7 @@ var SITE = {
       if (animating || (e.pointerType === "mouse" && e.button !== 0)) return;
       dragging = true;
       startX = e.clientX;
+      startY = e.clientY;
       moveX = 0;
       track.style.transition = "none";
       if (track.setPointerCapture) track.setPointerCapture(e.pointerId);
