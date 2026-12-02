@@ -9,7 +9,7 @@ var SITE = {
   reviews: "",
   video: "",
   requireConsent: false,
-  hideGdprBanner: true
+  hideGdprBanner: false
 };
 
 (function () {

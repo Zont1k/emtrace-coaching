@@ -46,7 +46,7 @@ var SITE = {
   reviews: "",
   video: "",
   requireConsent: false,
-  hideGdprBanner: true
+  hideGdprBanner: false
 };
 ```
 
@@ -60,7 +60,7 @@ var SITE = {
 | `reviews` | Optionaler Link auf ein Bewertungsprofil; auf `erfahrungen.html` gibt es dafür keinen Button mehr |
 | `video` | Pfad zum Video; leer = Platzhalter mit Play-Button auf `ueber-mich.html` |
 | `requireConsent` | `false` = Kalender lädt automatisch; `true` = erst nach Klick |
-| `hideGdprBanner` | `true` = Calendly-eigener Banner wird ausgeblendet |
+| `hideGdprBanner` | `false` = Calendly-Einwilligungsbanner mit Privacy-Policy-Link bleibt sichtbar |
 
 Es gibt keine Kommentare in HTML, CSS oder JavaScript. Neue Inhalte bitte im gleichen Stil ergänzen.
 
@@ -94,7 +94,7 @@ Zusätzlich wird nur `Weiß` als Flächen- und Textfarbe verwendet. Es gibt kein
 Eine druckbare Übersicht mit allen Farben, Schriftschnitten und Kontrastregeln liegt unter `~/Downloads/emTrace-Brandbook.pdf`.
 
 ## Lizenzen und Quellen
-- Red Hat Display wird über Google Fonts eingebunden und steht unter der SIL Open Font License 1.1.
+- Red Hat Display liegt lokal unter `assets/fonts/` und steht unter der SIL Open Font License 1.1; die Lizenz liegt als `assets/fonts/OFL.txt` dabei.
 - Calendly wird als externer Terminservice eingebettet; es gelten die Nutzungsbedingungen von Calendly.
 - Die Fotos stammen von Ekkehard Plinski bzw. aus freigegebenen Quellen.
 - Es werden keine weiteren Frameworks, Bibliotheken oder CSS-Frameworks verwendet; HTML, CSS und JavaScript sind eigener Code.
@@ -116,7 +116,7 @@ Der Selbstcheck ist bewusst einfach: drei Buttons, keine Anmeldung, keine Speich
 | `kontakt.html` | Antwortzeit, Erreichbarkeit, konkrete Hinweise |
 | `termin.html` | Kosten, Format, Absagefrist |
 | `impressum.html` | Alle Angaben in runden Klammern |
-| `datenschutz.html` | Hosting, Rechtsgrundlagen, Google Fonts, Calendly, Datum |
+| `datenschutz.html` | Hosting, Rechtsgrundlagen, Calendly, Datum |
 | `nutzungsbedingungen.html` | Geltungsbereich, Kosten, Fristen, Datum |
 
 Die Platzhalter in Klammern sind absichtlich gesetzt. Sie stehen dort, wo echte Angaben fehlen und nicht erfunden werden dürfen. Die Formulierungen in den normalen Seiten sind bewusst gesprochen: «Hier schreibe ich …», «An dieser Stelle erzähle ich …».
@@ -142,7 +142,7 @@ https://calendly.com/oleksiizotov06/30min
 - `termin.html` lädt den Kalender automatisch, sobald er in die Nähe des sichtbaren Bereichs kommt. Die eigene Kopfzeile über dem Kalender ist entfernt; es gibt nur noch das Panel von Calendly selbst.
 - Es gibt nur noch die Ladeanzeige von Calendly selbst. Die eigene Ladeanzeige wurde entfernt; die Seite erkennt das fertige Laden am iframe und stoppt damit die Erneut-Prüfungen. Das offizielle Ereignis `calendly.page_height` passt die Höhe an den Inhalt an.
 - Die Farben werden über die URL an die Website-Palette angepasst: `F7F5EF`, `222222`, `1F2E44`. Je nach Calendly-Tarif können sie ignoriert werden.
-- Auf `kontakt.html` öffnet ein Button den Kalender als Pop-up. Der Button behält seinen Text; es erscheint nur der Ladezustand im Calendly-Fenster. `hide_event_type_details=1` verhindert, dass Name, Foto und Dauer doppelt gezeigt werden. Der Link «Privacy Policy» liegt innerhalb des Calendly-iframe und kann von dieser statischen Seite nicht entfernt werden.
+- Auf `kontakt.html` öffnet ein Button den Kalender als Pop-up. Der Button behält seinen Text; es erscheint nur der Ladezustand im Calendly-Fenster. `hide_event_type_details=1` verhindert, dass Name, Foto und Dauer doppelt gezeigt werden. Der Calendly-Hinweisbanner bleibt sichtbar, damit der Link «Privacy Policy» erreichbar ist.
 - Falls Calendly nach 12 Sekunden nicht lädt oder blockiert ist, erscheint ein Fallback mit Direktlink, E-Mail-Adresse und Telefonnummer. Dort gibt es «Erneut versuchen»; zusätzlich prüft die Seite den Kalender alle 30 Sekunden erneut und stoppt diese Prüfungen nach erfolgreichem Laden.
 - Die drei Schritte unter dem Kalender sind zentriert und folgen ausschließlich den offiziellen Calendly-Nachrichten: `calendly.event_type_viewed` → Schritt 1, `calendly.date_and_time_selected` → Schritt 2, `calendly.event_scheduled` → Schritt 3. Ein bloßer Klick auf einen Tag schaltet also nicht vor; erst Tag und Uhrzeit zusammen tun das.
 - In Calendly prüfen: verbundener Zielkalender, Konfliktprüfung, Puffer, Vorlauf, Timezone Europe/Berlin und eine Testbuchung.
@@ -192,4 +192,4 @@ Aktuell löst `zont1k.cc` öffentlich nicht auf. Ohne DNS-Eintrag funktioniert n
 
 ## Кратко по-русски
 
-Главная страница только про главное и не повторяет метод, биографию, опыт и контакты. Логотип-иконки и подчёркиваний нет; в шапке только имя `Ekkehard Plinski`. Первый блок занимает весь экран при любом зуме, следующий «Kennst du das?» появляется только после скролла. На главной теперь одно крупное фото `assets/about.jpg` в широком кадре, а на `ueber-mich.html` — одно вертикальное `assets/portrait.jpg`; дублей на одной странице больше нет. Цвета секций на главной чередуются строго по порядку: белая, кремовая, белая, кремовая и т. д. Фотографии на `workshop.html` стоят сразу после hero и собраны в плотный коллаж с зазором 6 px. Есть два формата: личная встреча онлайн или лично и отдельная страница `workshop.html` с описанием, Ablauf и аккуратным коллажем из трёх фото воркшопа. Все картинки уменьшены до 1600 px, защищены от перетаскивания и контекстного меню, но полностью запретить скачивание статикой невозможно. Отступы стянуты: `--sec-y` теперь `clamp(42px,4vw,56px)`, а между диагнозом и Selbstcheck, «Heute und danach» и «Passend oder nicht» нет лишних пустот. Карусель отзывов бесконечная в обе стороны через `transform`: по 2 карточке на десктопе и по 1 на телефоне, стрелки никогда не отключаются, после перехода через край незаметно происходит нормализация на настоящую карточку. Шаги под календарём идут строго по официальным сообщениям Calendly: `event_type_viewed` → 1, `date_and_time_selected` → 2, `event_scheduled` → 3; высота берётся из `page_height`. Собственная загрузка удалена — остаётся только загрузка самого Calendly; `hide_event_type_details=1` убирает дубли имени и фото. Если календарь не грузится за 12 секунд, показываются отказ, реальные e-mail и телефон, прямая ссылка и кнопка повтора; дальнейшие проверки идут каждые 30 секунд и останавливаются после успешной загрузки. Кнопка «Privacy Policy» находится внутри iframe Calendly и со стороны статического сайта не удаляется. Ширина `--max:1240px` оставляет воздух при 75% zoom. Все персональные данные собраны в `assets/site.js`. В README добавлен раздел с лицензиями: Red Hat Display под SIL OFL 1.1, Calendly как внешний сервис, собственные фото, собственный код без дополнительных библиотек.
+Главная страница только про главное и не повторяет метод, биографию, опыт и контакты. Логотип-иконки и подчёркиваний нет; в шапке только имя `Ekkehard Plinski`. Первый блок занимает весь экран при любом зуме, следующий «Kennst du das?» появляется только после скролла. На главной теперь одно крупное фото `assets/about.jpg` в широком кадре, а на `ueber-mich.html` — одно вертикальное `assets/portrait.jpg`; дублей на одной странице больше нет. Цвета секций на главной чередуются строго по порядку: белая, кремовая, белая, кремовая и т. д. Фотографии на `workshop.html` стоят сразу после hero и собраны в плотный коллаж с зазором 6 px. Есть два формата: личная встреча онлайн или лично и отдельная страница `workshop.html` с описанием, Ablauf и аккуратным коллажем из трёх фото воркшопа. Все картинки уменьшены до 1600 px, защищены от перетаскивания и контекстного меню, но полностью запретить скачивание статикой невозможно. Отступы стянуты: `--sec-y` теперь `clamp(42px,4vw,56px)`, а между диагнозом и Selbstcheck, «Heute und danach» и «Passend oder nicht» нет лишних пустот. Карусель отзывов бесконечная в обе стороны через `transform`: по 2 карточке на десктопе и по 1 на телефоне, стрелки никогда не отключаются, после перехода через край незаметно происходит нормализация на настоящую карточку. Шаги под календарём идут строго по официальным сообщениям Calendly: `event_type_viewed` → 1, `date_and_time_selected` → 2, `event_scheduled` → 3; высота берётся из `page_height`. Собственная загрузка удалена — остаётся только загрузка самого Calendly; `hide_event_type_details=1` убирает дубли имени и фото. Если календарь не грузится за 12 секунд, показываются отказ, реальные e-mail и телефон, прямая ссылка и кнопка повтора; дальнейшие проверки идут каждые 30 секунд и останавливаются после успешной загрузки. Баннер Calendly с кнопкой «Privacy Policy» теперь виден. Шрифт Red Hat Display лежит локально в `assets/fonts/`, без обращения к Google. Ширина `--max:1240px` оставляет воздух при 75% zoom. Все персональные данные собраны в `assets/site.js`. В README добавлен раздел с лицензиями: Red Hat Display под SIL OFL 1.1, Calendly как внешний сервис, собственные фото, собственный код без дополнительных библиотек.
