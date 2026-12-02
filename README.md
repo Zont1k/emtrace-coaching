@@ -126,7 +126,7 @@ Rechtstexte sind Vorlagen und keine Rechtsberatung. Vor Veröffentlichung einmal
 ## Fotos und Video
 
 - Das breite Foto `assets/about.jpg` steht groß im Einstieg der Startseite; das Hochformat `assets/portrait.jpg` steht einmalig auf `ueber-mich.html`. Damit erscheint kein doppeltes Bild auf derselben Seite.
-- Die drei Workshop-Bilder liegen als `assets/workshop-1.jpg`, `assets/workshop-2.jpg` und `assets/workshop-3.jpg` vor und erscheinen in der Galerie auf `workshop.html`. Das Hochformat steht groß links, die beiden Querformate rechts; alle Bilder behalten ihr volles Seitenverhältnis ohne Beschnitt, die Fugen sind 6 px breit.
+- Die drei Workshop-Bilder liegen als `assets/workshop-1.jpg`, `assets/workshop-2.jpg` und `assets/workshop-3.jpg` vor und erscheinen in der Galerie auf `workshop.html`. Auf großen Bildschirmen steht das Hochformat groß links, die beiden Querformate rechts; auf schmalen Geräten steht das Hochformat oben und die beiden Querformate darunter. Alle Bilder behalten ihr volles Seitenverhältnis ohne Beschnitt, die Fugen sind 6 px breit.
 - Alle Bilder sind auf maximal 1600 Pixel verkleinert und auf `draggable="false"`, `user-select:none` sowie unterdrücktes Kontextmenü/Dragstart gesetzt. Das verhindert versehentliches Ziehen oder Rechtsklick-Kopieren; einen entschlossenen Download über Netzwerk oder DevTools kann keine reine Website verhindern.
 - Für das Video `assets/intro.mp4` ablegen und den Pfad in `SITE.video` eintragen. Ohne Eintrag bleibt der Play-Platzhalter sichtbar.
 - Keine Bildrechte vergessen: nur freigegebene Fotos verwenden.
