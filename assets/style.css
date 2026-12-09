@@ -115,8 +115,8 @@ em{font-style:italic;color:var(--navy)}
 .btn:hover .arr{transform:translateX(4px)}
 .btn.ghost{background:transparent;color:var(--navy);border-color:var(--navy)}
 .btn.ghost:hover{background:var(--white);color:var(--navy);border-color:var(--navy)}
-.btn.gold{background:var(--gelb);border-color:var(--gelb);color:var(--navy)}
-.btn.gold:hover{background:var(--gelb);border-color:var(--navy);color:var(--navy)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn.gold:hover{background:var(--gold);border-color:var(--white);color:var(--navy)}
 .btn.light{background:var(--white);border-color:var(--white);color:var(--navy)}
 .btn.light:hover{background:var(--gelb);border-color:var(--gelb);color:var(--navy)}
 .btn.sm{padding:11px 18px;font-size:.86rem}
