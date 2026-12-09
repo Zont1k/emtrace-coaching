@@ -138,6 +138,8 @@ em{font-style:italic;color:var(--navy)}
 .hero.full .photo figcaption{margin-top:8px;font-size:.82rem}
 .hero.full .trustline{margin-top:22px}
 .hero.small{padding:var(--sec-y) 0}
+.hero.small>.w.narrow:not(.c){max-width:var(--max)}
+.hero.small>.w.narrow:not(.c)>h1{max-width:720px}
 .hero.small.cal-hero{padding-bottom:0}
 .hero .lead{margin-bottom:24px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
